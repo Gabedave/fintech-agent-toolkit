@@ -16,6 +16,8 @@ Assess pull-request lifecycle applicability separately from general action permi
 
 Read only the selected workflow; add another only for a distinct requested outcome.
 
+Classify new behaviour as a feature and restoration of existing behaviour as a bug fix. A refactor requires behaviour equivalence. Changing ownership or eligibility rules can change an observable outcome even without a UI or API shape change.
+
 - [None — proportional trivial task](playbooks/none.md)
 - [Investigation](playbooks/investigation.md)
 - [Bug fix](playbooks/bug-fix.md)
