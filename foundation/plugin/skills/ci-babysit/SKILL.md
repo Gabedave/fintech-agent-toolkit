@@ -32,6 +32,8 @@ In `check` or `monitor` mode, report authoritative state and stop at that scope.
 
 ## Report meaningful changes
 
+Identify the recipient first. A status update to the requester, a draft, and a simulated update all stay in the conversation. Record them as progress only. They leave the delivery ledger unchanged. In read-only monitoring the set of authorized mutations and external communications stays empty. Include the separate `team-message` action only when delivery to someone outside the conversation is in scope, and require explicit permission before sending.
+
 Keep polling and user-visible reporting separate. Compare the current PR head, check outcomes,
 review blockers, and next action with the last reported state; polling itself is not a milestone.
 Give concise updates for new evidence, a failure or required human action, a head change, or completion.

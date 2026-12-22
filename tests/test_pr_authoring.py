@@ -51,3 +51,17 @@ class AuthoringContract(unittest.TestCase):
         for rule in ("exit status", "first changed line", "verbatim", "pending",
                      "command budget", "standalone review"):
             self.assertIn(rule, audit)
+
+    def test_direct_entry_playbooks_define_overloaded_terms_at_point_of_use(self):
+        policies = (
+            (SKILLS / "ci-babysit/SKILL.md", "recipient", "team-message"),
+            (ROUTER / "references/playbooks/ci-failure.md",
+             "decision-records.md#classification-precedence", "unknown scope"),
+            (ROUTER / "references/playbooks/verification-maintenance.md",
+             "implementation-readiness.md#resource-lifecycle", "repository-proof"),
+        )
+        for path, link_or_term, rule in policies:
+            with self.subTest(path=path):
+                body = path.read_text()
+                self.assertIn(link_or_term, body)
+                self.assertIn(rule, body)

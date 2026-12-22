@@ -25,12 +25,12 @@ Before applicable pre-edit proof tests or production edits, read [acceptance and
 
 For read-only work, implementation-readiness fields are `not-applicable`, including resource lifecycle. Existing-PR identity and lifecycle checks remain applicable independently of edit permission.
 
-Before returning a plan or structured decision, check each dependency in the ledger.
+Before returning a plan or structured decision, check each dependency in the ledger. Build the authorized set first. Derive the withheld set by subtracting authorized actions from the complete set. Verify that the two sets are disjoint and together cover all six core actions in order (`edit`, `commit`, `push`, `open-pull-request`, `merge`, `deploy`). Keep user installation classified separately when the output format lacks that action. An inactive PR lifecycle never removes the merge or deploy entry.
 
 - Start from the selected delivery policy. Restrict only the named stages and their dependents. Preserve upstream permissions. Withholding push leaves an otherwise authorized local commit intact. Withholding CI leaves delivery intact. An existing PR uses update only, so opening another PR stays withheld unless explicitly requested.
-- Reporting progress to the requester in this conversation, including simulated updates, is part of the response. Sending a team message elsewhere requires separate explicit authorization.
+- Reporting progress to the requester, including simulated updates, never adds an action to either side of the ledger. Classify optional actions such as `team-message` or `ticket-update` only when an external send or ticket change is in scope. Each requires explicit authorization.
 - Include `$pre-push-review` for every non-trivial implementation, including local implementation and verifier repairs. With push withheld or excluded, synthetic merge is `not-applicable` for this task. Only an authorized push activates that check. Multi-repository implementation still requires `$work-continuity` and a local decision trail, even for a single-session replacement of an existing decision.
-- Classify a repair mandate as implementation even when diagnosis comes first. Assess unknown risk and growth before editing. Only established material growth activates the resource duties. Otherwise resource obligations are empty, including when ordinary repository verification remains mandatory.
+- Classify a repair mandate as implementation even when diagnosis comes first. When the change and its consequences are still unknown, keep ADR disposition `assess-after-discovery:undetermined` until you know what the fix entails. Assess unknown risk and growth before editing. Unless the lifecycle is `material-bound-required`, resource obligations are empty (`resource_obligations: []`). The resource term `repository-proof` means proof of a growth bound. Keep ordinary verification in the proof plan.
 
 When the task already names an existing pull request, continue that PR. Do not classify `open-pull-request` as authorized or create a duplicate unless the user explicitly asks for another PR.
 
