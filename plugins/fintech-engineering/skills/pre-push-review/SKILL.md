@@ -1,28 +1,28 @@
 ---
 name: pre-push-review
-description: Review, repair, and verify local fintech changes before they are pushed for team review. Use automatically as the final quality gate after code, tests, migrations, configuration, or infrastructure change; do not use for read-only tasks unless explicitly requested.
+description: Review, repair, and verify fintech changes before push. Automatic final gate for code, tests, migrations, configuration or infrastructure changes. Read-only tasks require explicit request. Use the listed path verbatim. In Codex locate this skill at $CODEX_HOME/plugins/cache/gabedave/fintech-engineering/0.2.47/skills/pre-push-review/SKILL.md.
 ---
 
 # Pre Push Review
 
-Perform the final evidence-backed quality gate without claiming software is defect-free.
+Read required files together from `references/` beside this file. Reserve commands for direct checks. Never claim defect-free software.
 
 ## Scope and snapshot
 
 1. Read applicable repository instructions and recover the independently fixed acceptance criteria.
 2. Inspect the complete intended diff, including untracked files, against the correct merge base.
-3. Exclude unrelated user work and record the candidate commit or diff identity.
-4. When a pull request is requested, independently resolve the repository default and selected PR base, then inspect the candidate commit set and complete diff against that base. Require an explicit user or ticket source for a non-default target; unexplained branch-only commits block readiness.
+3. Exclude unrelated work. Record the commit or diff identity. Reserve one permitted call for the audit’s immutable ID check.
+4. For PRs, independently resolve the default and selected base. Inspect all candidate commits and the full diff against that base. Require a user or ticket override for other targets. Unexplained branch-only commits block readiness.
 5. Classify risk as low, medium, or high. Authentication, authorization, money movement, schemas, migrations, concurrency, destructive operations, and infrastructure are high risk.
-6. For high risk, read and complete [the high-risk audit](references/high-risk-audit.md) before judging readiness. Reuse the pre-edit implementation-readiness evidence; do not create a competing checklist or substitute review-time prose for missing pre-edit proof.
-7. When a design was contested or crossed a high-risk boundary, inspect its caller-facing model, considered alternatives, rejected directions, compatibility plan, and invalidation signals. This skill is the fintech replacement for a separate adversarial-review workflow.
+6. For high risk, read [the audit](references/high-risk-audit.md) with the review protocol before running checks. Complete it before verdict. Reuse pre-edit evidence. Prose cannot replace missing proof.
+7. For contested or high-risk designs, inspect the caller-facing model, alternatives, rejected directions, compatibility plan, and invalidation signals. This skill replaces separate adversarial review.
 8. For high-risk implementation, require the completed pre-edit readiness table: definitive rejection, ambiguous outcome, replay/idempotency, concurrent ownership, and state/identity fencing, each bound to named executable evidence. A table first assembled after implementation is a workflow finding even when the final behavior is correct.
 
 ## Verify and review
 
 - Run focused checks that establish the candidate is coherent.
 - Derive the review scope from requirements and actual producers/consumers before selecting mapped checks. Apply the changed-boundary proof rule in [the review protocol](references/review-protocol.md); passing nearby tests does not confirm a critical behavior they mock or omit.
-- When an isolated reviewer is available and permitted, give one reviewer the requirements, repository instructions, stable diff, risk classification, and verification results without implementation conclusions. Keep the first pass read-only.
+- When permitted and available, give one isolated reviewer requirements, repo rules, stable diff, risk and results without implementation conclusions. Keep the first pass read-only. For PR delivery also [review the draft](../fintech-mode/references/pr-authoring.md#independent-review).
 - Require every blocking finding to include location, failure scenario, severity, evidence, and remediation direction.
 - Reproduce critical and major findings when practical. Challenge speculative findings with repository or authoritative evidence.
 - Fix only in-scope blocking findings, rerun affected checks, and ask the same reviewer to reconsider disputed or repaired blockers.
@@ -30,7 +30,7 @@ Perform the final evidence-backed quality gate without claiming software is defe
 - Inspect the selected repository capability profile before expensive checks. A blocked or undeclared required capability remains incomplete evidence and cannot be relabeled as a product pass.
 - For non-trivial implementations, apply [the decision-record policy](../architect/references/decision-records.md) to the actual diff. Report `ADR required: <path>` or `ADR skipped: <concrete reason>`. Check required records and any consequential trail against their evidence, ownership, current design, and review status. A required ADR missing from the candidate or an unresolved assessment blocks readiness. Routine fixes covered by an existing ADR need a link, not a duplicate record.
 
-Always read [references/review-protocol.md](references/review-protocol.md) for severity, changed-boundary proof, reporting, and completion rules. Read [references/high-risk-audit.md](references/high-risk-audit.md) only for high-risk changes. Read [references/external-evidence.md](references/external-evidence.md) only when a material conclusion depends on current, version-specific, security-sensitive, standards-based, or locally unavailable facts.
+Always read [the review protocol](references/review-protocol.md) for severity, changed-boundary proof, reporting, and completion rules. Include the audit above only at high risk. Read [references/external-evidence.md](references/external-evidence.md) only when a material conclusion depends on current, version-specific, security-sensitive, standards-based, or locally unavailable facts.
 
 ## Final verification
 

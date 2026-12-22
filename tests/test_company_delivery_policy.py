@@ -83,14 +83,23 @@ class CompanyDeliveryPolicy(unittest.TestCase):
                 policy = 'Default delivery: ' + profile['delivery_default'] + '.'
                 self.assertIn('references/playbooks.md#delivery-and-authorization', router)
                 self.assertIn(policy, playbooks)
+                self.assertIn(policy, router)
+                contract = json.loads((skill / "references/routing-contract.json").read_text())
+                actions = contract["authorization"]["implementation_delivery_actions"]
+                self.assertIn(" — " + ", ".join(f"`{action}`" for action in actions) + ".", router)
                 self.assertNotIn('pair every non-trivial production repository-editing playbook', playbooks)
                 if profile['delivery_default'] == 'local-only':
                     self.assertIn('Only local editing is included by default', playbooks)
+                    self.assertIn('With a local-only default, permission to create a PR alone does not authorize CI follow-through', router)
+                    self.assertNotIn('Include CI follow-through for authorized PR delivery unless excluded', router)
                     self.assertIn('additional stages require explicit user authorization', playbooks)
                 else:
                     self.assertIn('requested delivery includes edit, commit, push', playbooks)
                     self.assertIn('unless the user or repository narrows those stages', playbooks)
                 self.assertIn('when the company policy and user authorize', playbooks)
+                for instructions in (router, playbooks):
+                    self.assertIn("Withholding CI preserves PR preparation and hosted readback", instructions)
+                    self.assertIn("Select `$ci-babysit` separately", instructions)
                 ci = (skill.parent / 'ci-babysit/SKILL.md').read_text().split('---', 2)[1]
                 self.assertIn('authorized delivery includes CI follow-through', ci)
                 self.assertNotIn('Use for the default delivery', ci)

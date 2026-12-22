@@ -17,6 +17,7 @@ from urllib.parse import urlsplit
 
 FOUNDATION = Path(__file__).resolve().parent
 FOUNDATION_REPOSITORY = "https://github.com/Gabedave/fintech-agent-toolkit"
+PULL_REQUEST_ACTIONS = ("edit", "commit", "push", "open-pull-request")
 PROFILE_KEYS = {
     "schema_version", "plugin_name", "plugin_version", "marketplace", "company",
     "router", "router_title", "audience", "repository_url", "adapter_revision",
@@ -139,6 +140,12 @@ def validate_profile(path):
     return profile
 
 
+def implementation_actions(profile):
+    if profile["delivery_default"] == "pull-request":
+        return list(PULL_REQUEST_ACTIONS)
+    return ["edit"]
+
+
 def substitutions(profile):
     discovery = "\n".join(
         f"- {role}: " + ", ".join(f"`{hint}`" for hint in hints)
@@ -157,6 +164,8 @@ def substitutions(profile):
         "ROUTER": profile["router"], "ROUTER_TITLE": profile["router_title"],
         "AUDIENCE": profile["audience"], "REPOSITORY_URL": profile["repository_url"],
         "DISCOVERY": discovery, "DELIVERY_POLICY": delivery,
+        "DELIVERY_DEFAULT": profile["delivery_default"],
+        "IMPLEMENTATION_ACTIONS": ", ".join(f"`{action}`" for action in implementation_actions(profile)),
     }
 
 
@@ -235,12 +244,10 @@ def generate(profile, commit):
             value = substitute_json(read_json(path), tokens)
             if relative == f"skills/{profile['router']}/references/routing-contract.json":
                 authorization = value.get("authorization") if isinstance(value, dict) else None
-                original_actions = ["edit", "commit", "push", "open-pull-request"]
+                original_actions = list(PULL_REQUEST_ACTIONS)
                 if not isinstance(authorization, dict) or authorization.get("implementation_delivery_actions") != original_actions:
                     raise Invalid("unsupported foundation routing delivery contract")
-                authorization["implementation_delivery_actions"] = (
-                    original_actions if profile["delivery_default"] == "pull-request" else ["edit"]
-                )
+                authorization["implementation_delivery_actions"] = implementation_actions(profile)
             files[destination] = json_bytes(value)
         else:
             files[destination] = substitute(content, tokens).encode("utf-8")

@@ -26,6 +26,11 @@ retention requires a bound even when correctness risk is standard.
 Separate open assessment questions from established obligations. When resource exposure is unresolved,
 state what discovery must determine; do not present material-growth requirements as already applicable.
 Establish those requirements only after evidence supports a material-growth classification.
+
+In a structured plan, fill `resource_obligations` from the lifecycle classification alone.
+For `material-bound-required` include all seven obligations below. In every other case use an
+empty list. The `repository-proof` entry specifically tests a resource ceiling and behaviour at
+saturation. A passing application test or verifier audit belongs in ordinary verification.
 Correctness risk does not determine resource exposure; finish the assessment before production edits.
 
 For material growth, state the expected and peak workload; the per-operation or retained-state ceiling;
@@ -38,6 +43,8 @@ a deterministic check proves the risk. If no trustworthy ceiling or safe saturat
 record the exposure as unresolved instead of calling the implementation ready.
 
 ## High-risk proof gate
+
+The scenario classes below record the complete high-risk gate. Include all five for high risk. Otherwise leave `scenario_classes` empty and record the necessary focused checks in the verification plan. Resource growth still needs its own evidence. For example, replica counts affect capacity and do not by themselves establish competing ownership.
 
 For high-risk work, put this table in the working plan and complete it before production edits:
 

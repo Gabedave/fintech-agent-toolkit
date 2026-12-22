@@ -17,9 +17,36 @@ For exact visual-parity claims, capture a fixed baseline before the change and c
 
 Use isolated non-production identities and safe data. Keep customer records, credentials, biometric material, payment references, and sensitive traces out of evidence and pull requests. If the app or required device cannot run, record the blocker; do not label a source test or another platform as runtime confirmation.
 
+## Runtime coverage
+
+Classify each claim by the environment actually exercised.
+
+| Level | Scope | Evidence |
+| --- | --- | --- |
+| 1 | Component test | Assertions on isolated logic or rendering |
+| 2 | Runtime harness | Real component in a test shell, with synthetic navigation or dependencies |
+| 3 | Application journey | Enter through the actual app, navigate the affected flow with synthetic data and inspect the result |
+| 4 | Integrated journey | Drive that app through the isolated backend and verify its resulting durable effects |
+
+For consequential customer-facing changes target at least level 3. Require level 4 when the integration carries material risk. Separate client and server tests cannot jointly establish a level 4 run. Record a missing level as a gap and keep required proof incomplete. Name the actual external doubles even at level 4.
+
+For a visible defect capture comparable before and after states where practical. For important multi-step flows use ordered screenshots or a recording. Caption the action, expectation and observation in visible prose. After each revision check changes to the flow, dependencies, fixture and build. Recapture affected states on the final relevant revision. Label superseded images as historical, retain their original identity and never use them to confirm the final behaviour.
+
 ## Publish review captures
 
 Inspection alone leaves uploads, PR edits and cleanup unauthorized.
+
+Keep transfer capability, retry inspection and final publication proof separate. The pre-transfer saved-state check applies only when resuming an earlier attempt. It is inapplicable on a first upload or when no transfer remains. Knowing the CLI supports attachments says nothing about the saved PR body. Always verify the final publication.
+
+Track each upload separately from the saved description. An upload receipt proves a file exists. After an interrupted transfer, inspect the saved PR body before transferring anything else, even if some URLs are known. Reuse those URLs. A plan to inspect later leaves that check outstanding.
+
+Record description, rendering and destination access separately. A saved URL alone cannot establish rendering or access. Compute completion last, using the first matching row. A blocked check and pending completion contradict each other because blocked takes precedence over pending.
+
+| Evidence now | Completion |
+| --- | --- |
+| Any required check is blocked, including unavailable rendering or destination access | `blocked` |
+| No blocker, but captures, uploads or required checks remain | `pending` |
+| Captures complete and every required check verified | `verified` |
 
 Keep generated review captures in ignored or temporary storage. For authorized publication, use labeled GitHub PR attachments; commit images only when they are intentional maintained assets or the user explicitly requests repository storage. Carry the evidence record above into the PR description and final handoff, including the captured revision, synthetic-data context, and limitations.
 

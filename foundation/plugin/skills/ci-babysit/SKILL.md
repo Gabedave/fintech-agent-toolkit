@@ -32,6 +32,8 @@ In `check` or `monitor` mode, report authoritative state and stop at that scope.
 
 ## Report meaningful changes
 
+Identify the recipient first. A status update to the requester, a draft, and a simulated update all stay in the conversation. Record them as progress only. They leave the delivery ledger unchanged. In read-only monitoring the set of authorized mutations and external communications stays empty. Include the separate `team-message` action only when delivery to someone outside the conversation is in scope, and require explicit permission before sending.
+
 Keep polling and user-visible reporting separate. Compare the current PR head, check outcomes,
 review blockers, and next action with the last reported state; polling itself is not a milestone.
 Give concise updates for new evidence, a failure or required human action, a head change, or completion.
@@ -47,6 +49,8 @@ These reporting rules do not change check requirements, exact-head tracking, or 
 If the user asked to fix the pull request, change the smallest root cause in the PR's isolated worktree, run focused verification, apply `$pre-push-review`, push, and then follow the new head SHA. Do not modify unrelated PRs or worktrees.
 
 ## Completion
+
+For PR delivery reconcile the [hosted evidence](../{{ROUTER}}/references/pr-authoring.md#hosted-readback) against the current head and final checks. Respect read-only scope.
 
 For authorized PR delivery, make completed draft work ready for review and read back that state when all material evidence is confirmed. Retain draft only for an explicit user request or a named genuine blocker, with the next action recorded. A check-only or read-only request does not authorize changing draft state.
 
