@@ -25,7 +25,12 @@ Before applicable pre-edit proof tests or production edits, read [acceptance and
 
 For read-only work, implementation-readiness fields are `not-applicable`, including resource lifecycle. Existing-PR identity and lifecycle checks remain applicable independently of edit permission.
 
-When implementation stays local, retain the independent `$pre-push-review` of the finished work. With push withheld or excluded, synthetic merge is `not-applicable` for this task. Only an authorized push activates that check. Multi-repository implementation still requires `$work-continuity` and a local decision trail, even for a single-session replacement of an existing decision.
+Before returning a plan or structured decision, check each dependency in the ledger.
+
+- Start from the selected delivery policy. Restrict only the named stages and their dependents. Preserve upstream permissions. Withholding push leaves an otherwise authorized local commit intact. Withholding CI leaves delivery intact. An existing PR uses update only, so opening another PR stays withheld unless explicitly requested.
+- Reporting progress to the requester in this conversation, including simulated updates, is part of the response. Sending a team message elsewhere requires separate explicit authorization.
+- Include `$pre-push-review` for every non-trivial implementation, including local implementation and verifier repairs. With push withheld or excluded, synthetic merge is `not-applicable` for this task. Only an authorized push activates that check. Multi-repository implementation still requires `$work-continuity` and a local decision trail, even for a single-session replacement of an existing decision.
+- Classify a repair mandate as implementation even when diagnosis comes first. Assess unknown risk and growth before editing. Only established material growth activates the resource duties. Otherwise resource obligations are empty, including when ordinary repository verification remains mandatory.
 
 When the task already names an existing pull request, continue that PR. Do not classify `open-pull-request` as authorized or create a duplicate unless the user explicitly asks for another PR.
 

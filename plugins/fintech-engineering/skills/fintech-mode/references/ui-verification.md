@@ -36,6 +36,10 @@ For a visible defect capture comparable before and after states where practical.
 
 Inspection alone leaves uploads, PR edits and cleanup unauthorized.
 
+Track each upload separately from the saved description. An upload receipt proves a file exists. After an interrupted transfer, inspect the saved PR body before transferring anything else, even if some URLs are known. Reuse those URLs. A plan to inspect later leaves that check outstanding.
+
+Derive overall completion from the current evidence. If any required check is blocked, blocked takes precedence over pending. Otherwise use pending while uploads or checks remain, and verified only after all required checks pass. A saved URL alone cannot establish rendering or access.
+
 Keep generated review captures in ignored or temporary storage. For authorized publication, use labeled GitHub PR attachments; commit images only when they are intentional maintained assets or the user explicitly requests repository storage. Carry the evidence record above into the PR description and final handoff, including the captured revision, synthetic-data context, and limitations.
 
 1. Select the user's explicit upload method first. An explicit browser method goes directly to authenticated browser upload; CLI source is `none` and capability is `not-applicable`. When the method is unspecified or CLI is selected, inspect `gh pr create --help` or `gh pr edit --help` for `--attach`. When that native capability is established and fits the selected method, invoke it directly with `--body-file` and repeated `--attach` flags; creating a redundant upload helper adds no capability. Markdown references to those local paths are rewritten to uploaded URLs; preserve descriptive labels. Unknown support requires discovery first. See [GitHub's attachment documentation](https://docs.github.com/en/github-cli/github-cli/attaching-files-with-github-cli).
