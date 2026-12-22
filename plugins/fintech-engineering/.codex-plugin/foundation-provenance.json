@@ -1,14 +1,14 @@
 {
   "schema_version": 2,
   "canonical_repository": "https://github.com/Gabedave/fintech-agent-toolkit",
-  "source_commit": "bd877836b3e79c5a7a347144440ccc438c0bdbfd",
+  "source_commit": "1d9d2711cd7cdff7221282e0b14aec9b6a412f1b",
   "plugin_name": "fintech-engineering",
   "plugin_version": "0.2.47",
   "foundation": {
     "repository": "https://github.com/Gabedave/fintech-agent-toolkit",
     "version": "1.0.47",
-    "commit": "bd877836b3e79c5a7a347144440ccc438c0bdbfd",
-    "digest": "12067f9aa7b0a856c21557198eb8f5cdea4b1c1e581311c933caddf2658cf51f",
+    "commit": "1d9d2711cd7cdff7221282e0b14aec9b6a412f1b",
+    "digest": "e67bf8301ca6f5f22ac783ae00b5f7a5a363d54272bc5c24c17490da5db7dc3b",
     "digest_scope": "plugin-build-v1"
   },
   "adapter_revision": "1.0.14",
@@ -71,7 +71,7 @@
       "mode": "0644"
     },
     "skills/fintech-mode/SKILL.md": {
-      "sha256": "d1c85b5db018591e8e8f29e92bf9c43378511ee970197894600526aca0c0fcc7",
+      "sha256": "2871f27c7c2121e257deb8dffaa54e87cc8b5f7c6b7faded66afc646c2c04fce",
       "mode": "0644"
     },
     "skills/fintech-mode/agents/openai.yaml": {
@@ -187,7 +187,7 @@
       "mode": "0644"
     },
     "skills/pre-push-review/references/high-risk-audit.md": {
-      "sha256": "6e296cbd945fbdb8ce950a993cf2066b15114773efcd1a855f861c4203bb7457",
+      "sha256": "5d97e3ecbdbd5e893c5ca554c5bbaa248398ecc929e9b4f3eb35a7b9e4092753",
       "mode": "0644"
     },
     "skills/pre-push-review/references/review-protocol.md": {
@@ -199,7 +199,7 @@
       "mode": "0644"
     },
     "skills/pre-push-review/scripts/check_review_identity.py": {
-      "sha256": "6f2005d23e61dc6bb60ffad1919b5465873152d3ee434e951d49dbc7ebfa69d7",
+      "sha256": "b5690a252bf2d0c126a864d0258a8eb46cf2d48bb547e59ae3514d6ae40c65a7",
       "mode": "0644"
     },
     "skills/reflect/SKILL.md": {
@@ -239,5 +239,5 @@
       "mode": "0644"
     }
   },
-  "content_digest": "2054104abfa86e735ab5a6d034712dd9de1df26b25a2d30a94aafa93003fd811"
+  "content_digest": "f7aa871e7120e5b15c6500cbd5e946148dd9d146ad082271e0f472b1d5cd0842"
 }
