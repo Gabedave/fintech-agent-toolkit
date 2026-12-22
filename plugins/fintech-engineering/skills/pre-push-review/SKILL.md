@@ -1,6 +1,6 @@
 ---
 name: pre-push-review
-description: Review, repair, and verify fintech changes before push. Automatic final gate for code, tests, migrations, configuration or infrastructure changes. Read-only tasks require explicit request. Use the listed path verbatim. In Codex locate this skill at $CODEX_HOME/plugins/cache/gabedave/fintech-engineering/0.2.47/skills/pre-push-review/SKILL.md.
+description: Review, repair, and verify fintech changes before push. Automatic final gate for code, tests, migrations, configuration or infrastructure changes. Read-only tasks require explicit request. Use the listed path verbatim. In Codex locate this skill at $CODEX_HOME/plugins/cache/gabedave/fintech-engineering/0.2.48/skills/pre-push-review/SKILL.md.
 ---
 
 # Pre Push Review

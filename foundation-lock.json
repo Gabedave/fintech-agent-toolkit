@@ -1,30 +1,30 @@
 {
   "schema_version": 2,
   "canonical_repository": "https://github.com/Gabedave/fintech-agent-toolkit",
-  "source_commit": "00f6507d947799195bf996dab4b2e5a085060fb8",
+  "source_commit": "63bdf274ed4546ff17f2fc8e87a54c6fbb1b9b62",
   "plugin_name": "fintech-engineering",
-  "plugin_version": "0.2.47",
+  "plugin_version": "0.2.48",
   "foundation": {
     "repository": "https://github.com/Gabedave/fintech-agent-toolkit",
-    "version": "1.0.47",
-    "commit": "00f6507d947799195bf996dab4b2e5a085060fb8",
-    "digest": "1ae97fb94767cb8954cdf935340b0543bc93f307e037f71e9319eb77652e5ba6",
+    "version": "1.0.48",
+    "commit": "63bdf274ed4546ff17f2fc8e87a54c6fbb1b9b62",
+    "digest": "092a5b89dbb67976da21074e1963e970e78bde3d95f82dceb1b2d33d08847a61",
     "digest_scope": "plugin-build-v1"
   },
-  "adapter_revision": "1.0.14",
-  "profile_digest": "80b281d4966f72274326025a75119a420044f8410d822b9e5867e3f0e3c045ad",
-  "generated_tree_digest": "b49c77c696def8b906c33419dcc49e434480323ac262f6a0fb6909f03b53d241",
+  "adapter_revision": "1.0.15",
+  "profile_digest": "7844bf9598891465f6866461a4c0c6a1f65d6ed09071960069d4ad3c5df21b00",
+  "generated_tree_digest": "63b7705bb1938e5db3aa812d8d053f9f16b728eb9aeee67f54c1757d6c3b3760",
   "files": {
     ".agents/plugins/marketplace.json": {
       "sha256": "6b2f8be054345f2ab21ba10bccc7e1116380ee0c72a6bb8fd66231ba958552a9",
       "mode": "0644"
     },
     "plugins/fintech-engineering/.codex-plugin/foundation-provenance.json": {
-      "sha256": "9090315ecdb621d52c20cf7cab5e42094d73fe4f9f966beaf84051ab713f4f88",
+      "sha256": "d81e5391e44aa0111588683634c17b9a0326d111cdab631c7478e67c57f7039d",
       "mode": "0644"
     },
     "plugins/fintech-engineering/.codex-plugin/plugin.json": {
-      "sha256": "368615c66fe082b94cee47828cf13849425d5d8f738115b5c109b61f67b3ed61",
+      "sha256": "c03824092b60e8e353090a265c5bcc4c5e976d85c3b0bd26ac0affc629b268d1",
       "mode": "0644"
     },
     "plugins/fintech-engineering/scripts/verify_merge_candidate.py": {
@@ -80,7 +80,7 @@
       "mode": "0644"
     },
     "plugins/fintech-engineering/skills/fintech-mode/SKILL.md": {
-      "sha256": "58fc660f437cca2e9630b7255e765123f2df5ef92de1d34c778f81d7da1f3259",
+      "sha256": "1bf02162c49d3d085251d549f043230a0df3e560d304c02f90b39a631b865acd",
       "mode": "0644"
     },
     "plugins/fintech-engineering/skills/fintech-mode/agents/openai.yaml": {
@@ -120,7 +120,7 @@
       "mode": "0644"
     },
     "plugins/fintech-engineering/skills/fintech-mode/references/playbooks/none.md": {
-      "sha256": "1ae14f25a56831346085a484c10445739dd20f5695ce3cbbbf5f9018d1a1d8e7",
+      "sha256": "5ff0a42973921b9723f4dc790e56093a825fad852a44a943a39c8e826054de2c",
       "mode": "0644"
     },
     "plugins/fintech-engineering/skills/fintech-mode/references/playbooks/performance.md": {
@@ -152,7 +152,7 @@
       "mode": "0644"
     },
     "plugins/fintech-engineering/skills/fintech-mode/references/routing-contract.json": {
-      "sha256": "b73840b3d2888319184cdc0ed7ca69c56e6dfed4b0a05b0fdea7f22f3e712e92",
+      "sha256": "42493e46dcbc502a6bd674f5adb9ea5e51a0a47a8119714f2ce66a8ce59fba9c",
       "mode": "0644"
     },
     "plugins/fintech-engineering/skills/fintech-mode/references/ui-verification.md": {
@@ -184,7 +184,7 @@
       "mode": "0644"
     },
     "plugins/fintech-engineering/skills/pre-push-review/SKILL.md": {
-      "sha256": "e88241bd0505a0abcf550f2b3b6132e0d2f36b264e457254278fbe3f81425da2",
+      "sha256": "9dd7a4d4368bb5e6a14d0cddc5f20d31ec40dbccd127b1739c5e195f7f3c1388",
       "mode": "0644"
     },
     "plugins/fintech-engineering/skills/pre-push-review/agents/openai.yaml": {
@@ -196,7 +196,7 @@
       "mode": "0644"
     },
     "plugins/fintech-engineering/skills/pre-push-review/references/high-risk-audit.md": {
-      "sha256": "beb048316532fef03482ffce61a906fb259bd0ae0108f71f83771964bb15ec29",
+      "sha256": "64d634436d473225bfba39cbd155478e6d1c03ef0c2de793769387356352370c",
       "mode": "0644"
     },
     "plugins/fintech-engineering/skills/pre-push-review/references/review-protocol.md": {
