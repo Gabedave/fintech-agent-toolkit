@@ -22,7 +22,7 @@ Perform the final evidence-backed quality gate without claiming software is defe
 
 - Run focused checks that establish the candidate is coherent.
 - Derive the review scope from requirements and actual producers/consumers before selecting mapped checks. Apply the changed-boundary proof rule in [the review protocol](references/review-protocol.md); passing nearby tests does not confirm a critical behavior they mock or omit.
-- When an isolated reviewer is available and permitted, give one reviewer the requirements, repository instructions, stable diff, risk classification, and verification results without implementation conclusions. Keep the first pass read-only.
+- When permitted and available, give one isolated reviewer requirements, repo rules, stable diff, risk and results without implementation conclusions. Keep the first pass read-only. For PR delivery also [review the draft](../fintech-mode/references/pr-authoring.md#independent-review).
 - Require every blocking finding to include location, failure scenario, severity, evidence, and remediation direction.
 - Reproduce critical and major findings when practical. Challenge speculative findings with repository or authoritative evidence.
 - Fix only in-scope blocking findings, rerun affected checks, and ask the same reviewer to reconsider disputed or repaired blockers.
