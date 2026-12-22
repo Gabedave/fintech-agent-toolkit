@@ -1,14 +1,14 @@
 {
   "schema_version": 2,
   "canonical_repository": "https://github.com/Gabedave/fintech-agent-toolkit",
-  "source_commit": "1d9d2711cd7cdff7221282e0b14aec9b6a412f1b",
+  "source_commit": "8e069870040a9a86ef776a2479ea84ab435d0e63",
   "plugin_name": "fintech-engineering",
   "plugin_version": "0.2.47",
   "foundation": {
     "repository": "https://github.com/Gabedave/fintech-agent-toolkit",
     "version": "1.0.47",
-    "commit": "1d9d2711cd7cdff7221282e0b14aec9b6a412f1b",
-    "digest": "e67bf8301ca6f5f22ac783ae00b5f7a5a363d54272bc5c24c17490da5db7dc3b",
+    "commit": "8e069870040a9a86ef776a2479ea84ab435d0e63",
+    "digest": "d747493094ae5c10e9d6a496e2a8b7872999755061acff91c977deef1fc4db27",
     "digest_scope": "plugin-build-v1"
   },
   "adapter_revision": "1.0.14",
@@ -71,7 +71,7 @@
       "mode": "0644"
     },
     "skills/fintech-mode/SKILL.md": {
-      "sha256": "2871f27c7c2121e257deb8dffaa54e87cc8b5f7c6b7faded66afc646c2c04fce",
+      "sha256": "da2c8234a27db97dbea6bfa2d2ccf4e74d11acbb7d4b0f3d7282543eb8853839",
       "mode": "0644"
     },
     "skills/fintech-mode/agents/openai.yaml": {
@@ -87,7 +87,7 @@
       "mode": "0644"
     },
     "skills/fintech-mode/references/playbooks.md": {
-      "sha256": "9d0948bf26037c6c1e756487de0de5b721e690ae249fe70b519c2df70507edde",
+      "sha256": "c1699c9f5d7d2e6724600d0cb71902d38ff854955b83322adf3d885463eeb1fd",
       "mode": "0644"
     },
     "skills/fintech-mode/references/playbooks/bug-fix.md": {
@@ -239,5 +239,5 @@
       "mode": "0644"
     }
   },
-  "content_digest": "f7aa871e7120e5b15c6500cbd5e946148dd9d146ad082271e0f472b1d5cd0842"
+  "content_digest": "73be03c8aca3a5da0ea537d0c71c793a86447ea3870a0996d4279a253aa42f08"
 }
