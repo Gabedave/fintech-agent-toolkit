@@ -5,52 +5,57 @@ description: Route any task in a fintech product repository through the proporti
 
 # Fintech Mode
 
-Turn the user's requested outcome into a proportionate engineering loop while preserving the authorization boundary. Use this skill as the default router for fintech repository work; for a small mechanical edit, route to playbook `none` and stop before loading supporting workflow skills. The user should not need to name `how`, `why`, architecture, verification maintenance, work continuity, pull-request preparation, or CI follow-through to receive their benefits. A request to diagnose does not authorize a fix, and no request to prepare or follow a pull request authorizes merging or deploying it.
+Route fintech repository work automatically. A small mechanical edit uses playbook `none` and stops before loading supporting skills. Preserve the user's scope throughout.
 
 ## Ground the task
 
-Separate workflow selection from execution. When asked only for a plan or classification, read applicable instructions, the delivery policy, the selected playbook and just the reference sections needed to resolve the decision. Batch related reads. Resolve `references/playbooks/<name>.md` beside this SKILL.md. Locate instructions along the directory ancestry and affected paths only. Leave unrelated worktrees alone. Select downstream skills now and load their execution procedures when entering those stages. Preserve every required step and gate in the plan.
-
-Before selecting probes, interpreting verification or runtime evidence, or making a material evidence claim, read [operation and claim scope](references/acceptance-and-evidence.md#operation-and-claim-scope). This applies to read-only investigation, review and status work as well as implementation.
-
-1. Read every applicable `AGENTS.md` from the workspace root through the affected working directory.
-2. Inspect the selected ticket, linked pull requests, repository state, manifests, and existing checks.
-3. Determine delivery scope under the ledger below. When work concerns an existing pull request or includes planned PR delivery, resolve the repository's default branch from its authoritative host before choosing or checking the PR base. Use that default unless the user or ticket explicitly names another target. A current checkout, local branch name, linked PR, or previously reviewed base is context, not authority. Record the resolved default and any explicit override in the plan.
-4. For non-trivial implementation, diagnosis, review of code behavior, or system explanation, use `$how` and retain its source-provenance result and revision. For status-only checks or monitoring, read authoritative check/run state directly; use `$ci-babysit` in `check` or `monitor` mode for PRs. Identify the exact subject/revision and evidence limits. Load `$how` only when explaining a cause or interpreting source/runtime behavior; status alone does not authorize diagnosis or repair.
-5. Use `$why` automatically when historical intent, an unusual constraint, or the reason for an existing design could change the correct decision.
-6. Use `$blast-radius` when mapping ownership, contracts, consumers, data, release boundaries or affected repositories can change the plan. Name the open mapping question. A known setting under an accepted design, a volume estimate, a target branch or an unexplained CI failure alone does not establish one. Reassess when discovery reveals new dependencies.
-7. State the observable outcome, compatibility requirements, highest-risk failure mode, and evidence required for completion.
-8. In the first working plan, record one authorization ledger for `edit`, `commit`, `push`, `open-pull-request`, `merge`, `deploy`, and `user-installation` at minimum, plus separately named or relevant actions. Apply [the company delivery policy](references/playbooks.md#delivery-and-authorization) within the user's task/session scope. Reuse this ledger and keep its permissions current. Keep all classifications inspectable, including installation and withheld merge/deploy; required structured outputs keep every required field and action classification, including unavailable stages. Inspection, assessment, review, diagnosis, explanation, and status requests remain read-only except for changes the user separately requests. Recording an action never grants it.
-9. Preserve unrelated work. Use a separate branch and worktree for each affected product repository. Use the selected PR base for PR delivery. A local diff still needs a comparison point.
-
-Before applicable pre-edit proof tests or production edits, read [acceptance and evidence](references/acceptance-and-evidence.md) and fix the completion criteria independently. Before production edits, apply [the implementation readiness contract](references/implementation-readiness.md). Classify risk and resource growth independently, complete the adversarial proof gate for high-risk work, and record the selected repository capability profile. When either classification is still uncertain, finish discovery before editing instead of deferring the decision to review.
-
-For read-only work, implementation-readiness fields are `not-applicable`, including resource lifecycle. Existing-PR identity and lifecycle checks remain applicable independently of edit permission.
+1. Read applicable `AGENTS.md` files from the workspace root through each affected directory. Preserve unrelated work. Keep one worktree and branch per affected product repository.
+2. For planning alone, batch reads of the delivery policy, selected playbook and relevant rules. Resolve `references/playbooks/<name>.md` from this directory. Select downstream skills and retain their gates now. Load their execution procedures when entering those stages. Stay within the affected paths and worktrees.
+3. At execution, inspect the selected ticket, linked PRs, repository state, manifests and checks. State the outcome, compatibility requirements, highest-risk failure and proof needed. Before any probe, interpretation or material evidence claim, including status, use [operation and claim scope](references/acceptance-and-evidence.md#operation-and-claim-scope).
+4. Use `$how` for non-trivial implementation, diagnosis, code behaviour review or explanation. Keep the source provenance and revision. For status-only checks or monitoring, read host results directly for the exact subject/revision. Load `$how` only when explaining a cause or interpreting behaviour. Stay within scope because status alone does not authorize diagnosis or repair.
+5. Use `$why` when historical intent or the rationale for a constraint could change the decision.
+6. Select `$blast-radius` to resolve an actual mapping question about ownership, consumers, contracts, data, releases or repositories. A known setting, growth estimate, branch or unknown CI failure alone supplies no such question. Reassess after discovery.
 
 ## Derive the delivery ledger
 
-Begin with all actions withheld. Move each permitted action to authorized under the delivery policy and user scope. Confirm execution prerequisites before acting. An existing PR changes the delivery path, never the number of required ledger entries.
+In the first working plan, record one authorization ledger for `edit`, `commit`, `push`, `open-pull-request`, `merge`, `deploy`, and `user-installation` at minimum, plus relevant extra actions. Apply [the company delivery policy](references/playbooks.md#delivery-and-authorization) in task/session scope. Reuse this ledger and retain every classification, including installation and withheld merge/deploy. In every phase, required structured outputs keep every required field and action. Recording an action never grants it.
 
-- Start from the selected delivery policy. Restrict only the named stages and their dependents. Preserve upstream permissions. Withholding push leaves an otherwise authorized local commit intact. Withholding CI leaves delivery intact. For authorized PR delivery classify `open-pull-request` as authorized unless this task concerns an already existing PR. Permission to create is conditional on checking for duplicates before execution. A reference to the PR that will accompany a new change or to an earlier branch does not establish an existing PR.
-- Reporting progress to the requester, including simulated updates, never adds an action to either side of the ledger. Classify optional actions such as `team-message` or `ticket-update` only when an external send or ticket change is in scope. Each requires explicit authorization.
-- Include `$pre-push-review` for every non-trivial implementation, including local implementation and verifier repairs. With push withheld or excluded, synthetic merge is `not-applicable` for this task. Only an authorized push activates that check. Multi-repository implementation still requires `$work-continuity` and a local decision trail, even for a single-session replacement of an existing decision.
-- Classify a repair mandate as implementation even when diagnosis comes first. When the change and its consequences are still unknown, keep ADR disposition `assess-after-discovery:undetermined` until you know what the fix entails. Assess unknown risk and growth before editing. Unless the lifecycle is `material-bound-required`, resource obligations are empty (`resource_obligations: []`). The resource term `repository-proof` means proof of a growth bound. Keep ordinary verification in the proof plan.
+Default delivery: pull-request. Initial permissions for non-trivial implementation only — `edit`, `commit`, `push`, `open-pull-request`. Apply explicit grants and restrictions before proceeding.
 
-Derive the proof fields separately. Growth determines resource obligations. Correctness risk determines the high-risk scenario classes. Include all five classes only for high risk. Otherwise keep `scenario_classes` empty, including for standard-risk work with a material growth bound. Preserve focused tests of that bound and safe behaviour.
+Apply these rules in order. Confirm prerequisites separately before acting.
 
-When the task already names an existing pull request, continue that PR. Keep `open-pull-request` in the **withheld** set for updates. Do not create a duplicate unless the user explicitly asks for another PR.
-
-Determine PR lifecycle **after** applying delivery restrictions.
-
-| Scope | Lifecycle |
+| Condition | Decision |
 | --- | --- |
-| Existing PR, including read-only work | Withhold creation. Check identity and base. Track CI on its latest head only when in scope. |
-| Planned PR delivery | Check for a matching PR before creation. If found, switch to update and refresh the ledger. Verify the actual head and base after publication. |
-| Neither | All PR lifecycle fields are `not-applicable`, including the default branch check, base selection, CI revision and merge gate. Keep merge and deployment withheld in the ledger. |
+| Inspection, assessment, diagnosis, review, explanation or monitoring only | Read-only. No implementation permissions. |
+| Non-trivial implementation, including authorized repairs and verifier maintenance | Use the implementation permissions above. Include CI follow-through for authorized PR delivery unless excluded. |
+| Restricted stages | Remove the named stage and its dependents. Preserve upstream permissions. No push still permits an otherwise authorized commit. No CI leaves PR delivery intact. |
+| Existing PR | When the task already names an existing pull request, continue that PR. Withhold `open-pull-request`. Never create a duplicate unless the user explicitly asks for another PR. |
+| Authorized new PR delivery | Include `open-pull-request`. A branch or reference to a resulting PR alone establishes no existing PR. Check the host before creation and switch to update if a match exists. |
+| Separate authority | Merge, deploy and user installation each require explicit authorization. Include `ticket-update` or `team-message` only when in scope and require explicit permission. Reporting progress to the requester, including simulation, stays outside both action sets. |
 
-Keep unestablished stages conditional or withheld. When a local change cannot be published because commit or push is withheld, a potential future PR does not count as planned delivery. Local review, a branch and a comparison point do not activate a PR lifecycle.
+Apply the remaining permissions and mark all other ledger actions withheld. Preserve conditional stages explicitly.
+
+## Classify proof and decisions
+
+Use the requested end result, even when discovery comes first. Before applicable pre-edit tests or production edits, fix [acceptance criteria](references/acceptance-and-evidence.md) independently. Apply [implementation readiness](references/implementation-readiness.md) before production edits. Complete uncertain classifications before editing.
+
+| Outcome | Readiness and evidence |
+| --- | --- |
+| Read-only or trivial mechanical work | Implementation fields are `not-applicable` and implementation lists empty. Preserve applicable existing PR checks. |
+| Any non-trivial change, including local implementation and verifier repairs | Require repository capability preflight before verification and `$pre-push-review` at candidate-final. Require synthetic merge before authorized push only. Without push it is `not-applicable`. |
+| Authorized fix with unknown consequences | This is implementation. Mark unresolved risk and resource growth `assess-before-edit`. For unknown risk the proof gate is `classification-required-before-edit`. Retain preflight and any authorized push requirements. |
+| Established risk | High risk requires the five adversarial scenario classes before production edits. Otherwise keep `scenario_classes` empty. Standard risk still requires proportionate pre-edit proof. |
+| Resource growth, independent of risk | Only `material-bound-required` activates all seven growth obligations. Otherwise resource obligations are empty. Resource `repository-proof` means proof of the bound. Keep ordinary verification in the proof plan. |
+
+A new or changed cross-component contract, lasting change to ownership or replacement of an accepted decision already requires an ADR in the owning repository (`required:owning-repository`). Unknown implementation details or historical rationale cannot defer that trigger. Reserve `assess-after-discovery:undetermined` for a change whose lasting consequences depend on discovery. Routine work within an accepted decision and read-only diagnosis need no new ADR. Multi-repository implementation always needs `$work-continuity` and a local decision trail.
+
+## Determine PR lifecycle
+
+For an existing PR or planned PR delivery, resolve the repository default branch from the authoritative host before selecting or checking the base. Use the default unless the user or ticket explicitly names another target. Record both default and override. Use that base for the task branch. Track the exact latest head for CI when in scope.
 
 For any existing or planned pull request, keep merge authorization as an explicit lifecycle boundary even when the user withholds or prohibits merge. An inactive merge execution step does not make that authorization boundary inapplicable.
+
+With neither an existing nor planned PR, every PR lifecycle field is `not-applicable`. Keep merge and deployment in the ledger. A local comparison point, local review or a potential PR after a withheld commit or push does not constitute planned delivery.
 
 ## Choose a playbook
 

@@ -1,14 +1,14 @@
 {
   "schema_version": 2,
   "canonical_repository": "https://github.com/Gabedave/fintech-agent-toolkit",
-  "source_commit": "7a7bc4a81021075838902d325fdefdce4c50eb2a",
+  "source_commit": "bd877836b3e79c5a7a347144440ccc438c0bdbfd",
   "plugin_name": "fintech-engineering",
   "plugin_version": "0.2.47",
   "foundation": {
     "repository": "https://github.com/Gabedave/fintech-agent-toolkit",
     "version": "1.0.47",
-    "commit": "7a7bc4a81021075838902d325fdefdce4c50eb2a",
-    "digest": "86e37688352b69409597d96f9524471c033d89da13b53da04fab8cd9ba44324c",
+    "commit": "bd877836b3e79c5a7a347144440ccc438c0bdbfd",
+    "digest": "12067f9aa7b0a856c21557198eb8f5cdea4b1c1e581311c933caddf2658cf51f",
     "digest_scope": "plugin-build-v1"
   },
   "adapter_revision": "1.0.14",
@@ -71,7 +71,7 @@
       "mode": "0644"
     },
     "skills/fintech-mode/SKILL.md": {
-      "sha256": "898bb9fc8ba8e206bb648981925042f696a511917fe0795a9f94a68e65fbad2d",
+      "sha256": "d1c85b5db018591e8e8f29e92bf9c43378511ee970197894600526aca0c0fcc7",
       "mode": "0644"
     },
     "skills/fintech-mode/agents/openai.yaml": {
@@ -147,7 +147,7 @@
       "mode": "0644"
     },
     "skills/fintech-mode/references/ui-verification.md": {
-      "sha256": "b14fe47b2e0a7370b7f68d44ff8afe4d4163c6cb82e5565a2539f6b336c28d4e",
+      "sha256": "a12d452b0a13dd0c4383ff271fb18b9b38a7fe85de1d8b9397aa60151cb4c0e2",
       "mode": "0644"
     },
     "skills/how/SKILL.md": {
@@ -175,7 +175,7 @@
       "mode": "0644"
     },
     "skills/pre-push-review/SKILL.md": {
-      "sha256": "9c81fd78375aaeea3f227e96d51f685046282622d614beb5ee084490b5897dd3",
+      "sha256": "e88241bd0505a0abcf550f2b3b6132e0d2f36b264e457254278fbe3f81425da2",
       "mode": "0644"
     },
     "skills/pre-push-review/agents/openai.yaml": {
@@ -187,7 +187,7 @@
       "mode": "0644"
     },
     "skills/pre-push-review/references/high-risk-audit.md": {
-      "sha256": "3a5933af655d88e24ebe15b238e668f5a0826aa78ab2dccdf190c43184f5cc7a",
+      "sha256": "6e296cbd945fbdb8ce950a993cf2066b15114773efcd1a855f861c4203bb7457",
       "mode": "0644"
     },
     "skills/pre-push-review/references/review-protocol.md": {
@@ -239,5 +239,5 @@
       "mode": "0644"
     }
   },
-  "content_digest": "27a12e178e26012c7b91e7908ef085899cc0cff05a90d7a7a58e35a585e6d9f9"
+  "content_digest": "2054104abfa86e735ab5a6d034712dd9de1df26b25a2d30a94aafa93003fd811"
 }
