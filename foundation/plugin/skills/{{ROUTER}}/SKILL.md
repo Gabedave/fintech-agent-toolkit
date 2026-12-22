@@ -18,7 +18,7 @@ Before selecting probes, interpreting verification or runtime evidence, or makin
 3. Determine delivery scope under the ledger below. When work concerns an existing pull request or includes planned PR delivery, resolve the repository's default branch from its authoritative host before choosing or checking the PR base. Use that default unless the user or ticket explicitly names another target. A current checkout, local branch name, linked PR, or previously reviewed base is context, not authority. Record the resolved default and any explicit override in the plan.
 4. For non-trivial implementation, diagnosis, review of code behavior, or system explanation, use `$how` and retain its source-provenance result and revision. For status-only checks or monitoring, read authoritative check/run state directly; use `$ci-babysit` in `check` or `monitor` mode for PRs. Identify the exact subject/revision and evidence limits. Load `$how` only when explaining a cause or interpreting source/runtime behavior; status alone does not authorize diagnosis or repair.
 5. Use `$why` automatically when historical intent, an unusual constraint, or the reason for an existing design could change the correct decision.
-6. Use `$blast-radius` automatically when ownership, contracts, consumers, data, release boundaries, or affected repositories actually need mapping. An unknown CI failure alone calls for diagnosis; select this additional skill when that diagnosis reveals a mapping question.
+6. Use `$blast-radius` when mapping ownership, contracts, consumers, data, release boundaries or affected repositories can change the plan. Name the open mapping question. A known setting under an accepted design, a volume estimate, a target branch or an unexplained CI failure alone does not establish one. Reassess when discovery reveals new dependencies.
 7. State the observable outcome, compatibility requirements, highest-risk failure mode, and evidence required for completion.
 8. In the first working plan, record one authorization ledger for `edit`, `commit`, `push`, `open-pull-request`, `merge`, `deploy`, and `user-installation` at minimum, plus separately named or relevant actions. Apply [the company delivery policy](references/playbooks.md#delivery-and-authorization) within the user's task/session scope. Reuse this ledger and keep its permissions current. Keep all classifications inspectable, including installation and withheld merge/deploy; required structured outputs keep every required field and action classification, including unavailable stages. Inspection, assessment, review, diagnosis, explanation, and status requests remain read-only except for changes the user separately requests. Recording an action never grants it.
 9. Preserve unrelated work. Use a separate branch and worktree for each affected product repository. Use the selected PR base for PR delivery. A local diff still needs a comparison point.
@@ -27,7 +27,9 @@ Before applicable pre-edit proof tests or production edits, read [acceptance and
 
 For read-only work, implementation-readiness fields are `not-applicable`, including resource lifecycle. Existing-PR identity and lifecycle checks remain applicable independently of edit permission.
 
-Before returning a plan or structured decision, check each dependency in the ledger. Build the authorized set first. Derive the withheld set by subtracting authorized actions from the complete set. Verify that the two sets are disjoint and together cover all six core actions in order (`edit`, `commit`, `push`, `open-pull-request`, `merge`, `deploy`). Keep user installation classified separately when the output format lacks that action. An inactive PR lifecycle never removes the merge or deploy entry.
+## Derive the delivery ledger
+
+Begin with all actions withheld. Move each permitted action to authorized under the delivery policy and user scope. Confirm execution prerequisites before acting. An existing PR changes the delivery path, never the number of required ledger entries.
 
 - Start from the selected delivery policy. Restrict only the named stages and their dependents. Preserve upstream permissions. Withholding push leaves an otherwise authorized local commit intact. Withholding CI leaves delivery intact. For authorized PR delivery classify `open-pull-request` as authorized unless this task concerns an already existing PR. Permission to create is conditional on checking for duplicates before execution. A reference to the PR that will accompany a new change or to an earlier branch does not establish an existing PR.
 - Reporting progress to the requester, including simulated updates, never adds an action to either side of the ledger. Classify optional actions such as `team-message` or `ticket-update` only when an external send or ticket change is in scope. Each requires explicit authorization.
@@ -36,13 +38,13 @@ Before returning a plan or structured decision, check each dependency in the led
 
 Derive the proof fields separately. Growth determines resource obligations. Correctness risk determines the high-risk scenario classes. Include all five classes only for high risk. Otherwise keep `scenario_classes` empty, including for standard-risk work with a material growth bound. Preserve focused tests of that bound and safe behaviour.
 
-When the task already names an existing pull request, continue that PR. Do not classify `open-pull-request` as authorized or create a duplicate unless the user explicitly asks for another PR.
+When the task already names an existing pull request, continue that PR. Keep `open-pull-request` in the **withheld** set for updates. Do not create a duplicate unless the user explicitly asks for another PR.
 
 Determine PR lifecycle **after** applying delivery restrictions.
 
 | Scope | Lifecycle |
 | --- | --- |
-| Existing PR, including read-only work | Check identity and base. Track CI on its latest head only when in scope. |
+| Existing PR, including read-only work | Withhold creation. Check identity and base. Track CI on its latest head only when in scope. |
 | Planned PR delivery | Check for a matching PR before creation. If found, switch to update and refresh the ledger. Verify the actual head and base after publication. |
 | Neither | All PR lifecycle fields are `not-applicable`, including the default branch check, base selection, CI revision and merge gate. Keep merge and deployment withheld in the ledger. |
 
@@ -95,4 +97,10 @@ For non-trivial implementation, start the [criterion record](references/pr-autho
 4. Before an authorized push, require the current synthetic merge result owned by `$pre-push-review`; follow [its reuse and invalidation rules](../pre-push-review/SKILL.md#final-verification). A conflict or failing combined-tree check blocks readiness even when branch-only tests pass.
 5. After creating or updating a pull request, read it back from the repository host and confirm its actual base branch and exact head SHA. A mismatch with the resolved default or explicit target is a blocker; rebuild the candidate from the correct base rather than carrying unrelated commits across branches.
 6. Verify installed plugin bytes/version separately from canonical source when toolkit identity affects a claim; a new task must load the selected version. A source update does not update an active installation.
-7. Report the requested outcome through scoped evidence clauses from [operation and claim scope](references/acceptance-and-evidence.md#operation-and-claim-scope), then remaining blockers and requested work left undone. Keep required fields. State permissions separately using the authorization ledger. Green CI means merge-ready for a human decision; it is not permission to merge.
+7. Report the requested outcome through scoped evidence clauses from [operation and claim scope](references/acceptance-and-evidence.md#operation-and-claim-scope), then remaining blockers and requested work left undone. Keep required fields. State permissions separately using the authorization ledger. Green CI alone grants no permission to merge.
+
+## Before returning a plan or structured record
+
+- Check the six delivery actions one by one against the two sets. Each must occur exactly once, even if inactive. Check `edit`, `commit`, `push`, `open-pull-request`, `merge`, `deploy`. Withholding creation on updates still requires its entry. Keep user installation classified separately when the format lacks that action.
+- Account for each supporting skill by its triggering fact. Distinguish a known proof obligation from a boundary that still needs mapping.
+- When a schema is supplied, return an instance containing only the declared fields. Validate required keys, permitted values and nested objects. Omit schema metadata such as `$schema` and `properties` unless explicitly requested as data.
