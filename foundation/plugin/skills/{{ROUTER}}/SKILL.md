@@ -9,17 +9,19 @@ Turn the user's requested outcome into a proportionate engineering loop while pr
 
 ## Ground the task
 
+Separate workflow selection from execution. When asked only for a plan or classification, read applicable instructions, the delivery policy, the selected playbook and just the reference sections needed to resolve the decision. Batch related reads. Resolve `references/playbooks/<name>.md` beside this SKILL.md. Locate instructions along the directory ancestry and affected paths only. Leave unrelated worktrees alone. Select downstream skills now and load their execution procedures when entering those stages. Preserve every required step and gate in the plan.
+
 Before selecting probes, interpreting verification or runtime evidence, or making a material evidence claim, read [operation and claim scope](references/acceptance-and-evidence.md#operation-and-claim-scope). This applies to read-only investigation, review and status work as well as implementation.
 
 1. Read every applicable `AGENTS.md` from the workspace root through the affected working directory.
 2. Inspect the selected ticket, linked pull requests, repository state, manifests, and existing checks.
-3. When work concerns an existing pull request or may create or update one, resolve the repository's default branch from its authoritative host before choosing or checking the PR base. Use that default unless the user or ticket explicitly names another target. A current checkout, local branch name, linked PR, or previously reviewed base is context, not authority. Record the resolved default and any explicit override in the plan.
+3. Determine delivery scope under the ledger below. When work concerns an existing pull request or includes planned PR delivery, resolve the repository's default branch from its authoritative host before choosing or checking the PR base. Use that default unless the user or ticket explicitly names another target. A current checkout, local branch name, linked PR, or previously reviewed base is context, not authority. Record the resolved default and any explicit override in the plan.
 4. For non-trivial implementation, diagnosis, review of code behavior, or system explanation, use `$how` and retain its source-provenance result and revision. For status-only checks or monitoring, read authoritative check/run state directly; use `$ci-babysit` in `check` or `monitor` mode for PRs. Identify the exact subject/revision and evidence limits. Load `$how` only when explaining a cause or interpreting source/runtime behavior; status alone does not authorize diagnosis or repair.
 5. Use `$why` automatically when historical intent, an unusual constraint, or the reason for an existing design could change the correct decision.
 6. Use `$blast-radius` automatically when ownership, contracts, consumers, data, release boundaries, or affected repositories actually need mapping. An unknown CI failure alone calls for diagnosis; select this additional skill when that diagnosis reveals a mapping question.
 7. State the observable outcome, compatibility requirements, highest-risk failure mode, and evidence required for completion.
 8. In the first working plan, record one authorization ledger for `edit`, `commit`, `push`, `open-pull-request`, `merge`, `deploy`, and `user-installation` at minimum, plus separately named or relevant actions. Apply [the company delivery policy](references/playbooks.md#delivery-and-authorization) within the user's task/session scope. Reuse this ledger and keep its permissions current. Keep all classifications inspectable, including installation and withheld merge/deploy; required structured outputs keep every required field and action classification, including unavailable stages. Inspection, assessment, review, diagnosis, explanation, and status requests remain read-only except for changes the user separately requests. Recording an action never grants it.
-9. Preserve unrelated work. Use a separate branch and worktree, created from the selected PR base, for each affected product repository.
+9. Preserve unrelated work. Use a separate branch and worktree for each affected product repository. Use the selected PR base for PR delivery. A local diff still needs a comparison point.
 
 Before applicable pre-edit proof tests or production edits, read [acceptance and evidence](references/acceptance-and-evidence.md) and fix the completion criteria independently. Before production edits, apply [the implementation readiness contract](references/implementation-readiness.md). Classify risk and resource growth independently, complete the adversarial proof gate for high-risk work, and record the selected repository capability profile. When either classification is still uncertain, finish discovery before editing instead of deferring the decision to review.
 
@@ -34,7 +36,15 @@ Before returning a plan or structured decision, check each dependency in the led
 
 When the task already names an existing pull request, continue that PR. Do not classify `open-pull-request` as authorized or create a duplicate unless the user explicitly asks for another PR.
 
-For a new delivery task, distinguish an existing PR that was actually resolved from a possible future PR. Select the authorized update path only for an existing PR; otherwise use the authorized new-PR path. Label a stage whose prerequisites are not established as conditional or withheld, rather than claiming it is available now.
+Determine PR lifecycle **after** applying delivery restrictions.
+
+| Scope | Lifecycle |
+| --- | --- |
+| Existing PR, including read-only work | Check identity and base. Track CI on its latest head only when in scope. |
+| Planned PR delivery | Resolve the default, record any explicit override and verify the actual head and base after publication. |
+| Neither | All PR lifecycle fields are `not-applicable`, including the default branch check, base selection, CI revision and merge gate. Keep merge and deployment withheld in the ledger. |
+
+Keep unestablished stages conditional or withheld. When a local change cannot be published because commit or push is withheld, a potential future PR does not count as planned delivery. Local review, a branch and a comparison point do not activate a PR lifecycle.
 
 For any existing or planned pull request, keep merge authorization as an explicit lifecycle boundary even when the user withholds or prohibits merge. An inactive merge execution step does not make that authorization boundary inapplicable.
 
