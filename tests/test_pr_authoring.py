@@ -34,3 +34,20 @@ class AuthoringContract(unittest.TestCase):
         for label in ("Component test", "Runtime harness", "Application journey",
                       "Integrated journey", "superseded"):
             self.assertIn(label, ui)
+
+    def test_routing_checks_the_dependency_between_permissions_and_review(self):
+        router = (ROUTER / "SKILL.md").read_text()
+        for rule in ("upstream permissions", "progress to the requester",
+                     "resource obligations are empty", "local implementation"):
+            self.assertIn(rule, router)
+
+    def test_transfer_receipts_and_hosted_verification_are_separate(self):
+        ui = (ROUTER / "references/ui-verification.md").read_text()
+        self.assertIn("upload receipt", ui)
+        self.assertIn("blocked takes precedence", ui)
+
+    def test_high_risk_record_checks_before_handoff(self):
+        audit = (SKILLS / "pre-push-review/references/high-risk-audit.md").read_text()
+        for rule in ("exit status", "first changed line", "verbatim", "pending",
+                     "command budget", "standalone review"):
+            self.assertIn(rule, audit)

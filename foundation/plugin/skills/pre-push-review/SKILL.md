@@ -5,7 +5,7 @@ description: Review, repair, and verify local {{AUDIENCE}} changes before they a
 
 # Pre Push Review
 
-Perform the final evidence-backed quality gate without claiming software is defect-free.
+Review against the evidence. Never claim defect-free software.
 
 ## Scope and snapshot
 
@@ -14,7 +14,7 @@ Perform the final evidence-backed quality gate without claiming software is defe
 3. Exclude unrelated user work and record the candidate commit or diff identity.
 4. When a pull request is requested, independently resolve the repository default and selected PR base, then inspect the candidate commit set and complete diff against that base. Require an explicit user or ticket source for a non-default target; unexplained branch-only commits block readiness.
 5. Classify risk as low, medium, or high. Authentication, authorization, money movement, schemas, migrations, concurrency, destructive operations, and infrastructure are high risk.
-6. For high risk, read and complete [the high-risk audit](references/high-risk-audit.md) before judging readiness. Reuse the pre-edit implementation-readiness evidence; do not create a competing checklist or substitute review-time prose for missing pre-edit proof.
+6. For high risk, read [the high-risk audit](references/high-risk-audit.md) before spending the check budget. Complete it before judging readiness. Reuse the pre-edit evidence. Review-time prose cannot replace missing proof.
 7. When a design was contested or crossed a high-risk boundary, inspect its caller-facing model, considered alternatives, rejected directions, compatibility plan, and invalidation signals. This skill is the {{AUDIENCE}} replacement for a separate adversarial-review workflow.
 8. For high-risk implementation, require the completed pre-edit readiness table: definitive rejection, ambiguous outcome, replay/idempotency, concurrent ownership, and state/identity fencing, each bound to named executable evidence. A table first assembled after implementation is a workflow finding even when the final behavior is correct.
 
