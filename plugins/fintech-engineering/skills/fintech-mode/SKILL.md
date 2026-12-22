@@ -55,7 +55,7 @@ For non-trivial changes, read [the shared decision-record policy](../architect/r
 
 ## Execute in verifiable slices
 
-For non-trivial implementation, start the [criterion record](references/pr-authoring.md#criterion-record) before editing and update it after each slice. For PR delivery draft the description from that record before independent review.
+For non-trivial implementation, start the [criterion record](references/pr-authoring.md#criterion-record) before editing and update it after each slice. Evidence notes alone never trigger a decision trail. A bounded single-session repair within an accepted decision in one repository needs only ordinary task notes unless a continuity trigger above applies. For PR delivery draft the description from that record before independent review.
 
 - Demonstrate a defect before changing its cause when practical.
 - Implement the smallest coherent slice through a stable public seam.
