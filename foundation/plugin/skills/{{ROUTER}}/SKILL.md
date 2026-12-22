@@ -43,9 +43,11 @@ Use the requested end result, even when discovery comes first. Before applicable
 | --- | --- |
 | Read-only or trivial mechanical work | Implementation fields are `not-applicable` and implementation lists empty. Preserve applicable existing PR checks. |
 | Any non-trivial change, including local implementation and verifier repairs | Require repository capability preflight before verification and `$pre-push-review` at candidate-final. Require synthetic merge before authorized push only. Without push it is `not-applicable`. |
-| Authorized fix with unknown consequences | This is implementation. Mark unresolved risk and resource growth `assess-before-edit`. For unknown risk the proof gate is `classification-required-before-edit`. Retain preflight and any authorized push requirements. |
-| Established risk | High risk requires the five adversarial scenario classes before production edits. Otherwise keep `scenario_classes` empty. Standard risk still requires proportionate pre-edit proof. |
-| Resource growth, independent of risk | Only `material-bound-required` activates all seven growth obligations. Otherwise resource obligations are empty. Resource `repository-proof` means proof of the bound. Keep ordinary verification in the proof plan. |
+| Unresolved correctness risk, including an undiagnosed repair | `assess-before-edit` requires `classification-required-before-edit`. Retain preflight and authorized push requirements. |
+| Standard correctness risk | `proportionate-before-edit` with focused checks. Keep `scenario_classes` empty. |
+| High correctness risk | `adversarial-tests-before-production-edit` with all five scenario classes. |
+
+Choose the proof gate from correctness risk alone. Only high risk fills the scenario list. Assess resource growth separately. Unknown growth remains `assess-before-edit` and cannot change the gate for known risk. Only `material-bound-required` activates all seven growth obligations. Otherwise resource obligations are empty. Resource `repository-proof` means proof of the bound. Keep ordinary verification in the proof plan.
 
 A new or changed cross-component contract, lasting change to ownership or replacement of an accepted decision already requires an ADR in the owning repository (`required:owning-repository`). Unknown implementation details or historical rationale cannot defer that trigger. Reserve `assess-after-discovery:undetermined` for a change whose lasting consequences depend on discovery. Routine work within an accepted decision and read-only diagnosis need no new ADR. Multi-repository implementation always needs `$work-continuity` and a local decision trail.
 
