@@ -25,6 +25,8 @@ Before applicable pre-edit proof tests or production edits, read [acceptance and
 
 For read-only work, implementation-readiness fields are `not-applicable`, including resource lifecycle. Existing-PR identity and lifecycle checks remain applicable independently of edit permission.
 
+When implementation stays local, retain the independent `$pre-push-review` of the finished work. With push withheld or excluded, synthetic merge is `not-applicable` for this task. Only an authorized push activates that check. Multi-repository implementation still requires `$work-continuity` and a local decision trail, even for a single-session replacement of an existing decision.
+
 When the task already names an existing pull request, continue that PR. Do not classify `open-pull-request` as authorized or create a duplicate unless the user explicitly asks for another PR.
 
 For a new delivery task, distinguish an existing PR that was actually resolved from a possible future PR. Select the authorized update path only for an existing PR; otherwise use the authorized new-PR path. Label a stage whose prerequisites are not established as conditional or withheld, rather than claiming it is available now.
