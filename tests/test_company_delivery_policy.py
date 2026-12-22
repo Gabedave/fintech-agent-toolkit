@@ -90,6 +90,8 @@ class CompanyDeliveryPolicy(unittest.TestCase):
                 self.assertNotIn('pair every non-trivial production repository-editing playbook', playbooks)
                 if profile['delivery_default'] == 'local-only':
                     self.assertIn('Only local editing is included by default', playbooks)
+                    self.assertIn('With a local-only default, permission to create a PR alone does not authorize CI follow-through', router)
+                    self.assertNotIn('Include CI follow-through for authorized PR delivery unless excluded', router)
                     self.assertIn('additional stages require explicit user authorization', playbooks)
                 else:
                     self.assertIn('requested delivery includes edit, commit, push', playbooks)

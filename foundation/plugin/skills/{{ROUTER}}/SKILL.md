@@ -12,7 +12,7 @@ Route {{AUDIENCE}} repository work automatically. A small mechanical edit uses p
 1. Read applicable `AGENTS.md` files from the workspace root through each affected directory. Preserve unrelated work. Keep one worktree and branch per affected product repository.
 2. For planning alone, batch reads of the delivery policy, selected playbook and relevant rules. Resolve `references/playbooks/<name>.md` from this directory. Select downstream skills and retain their gates now. Load their execution procedures when entering those stages. Stay within the affected paths and worktrees.
 3. At execution, inspect the selected ticket, linked PRs, repository state, manifests and checks. State the outcome, compatibility requirements, highest-risk failure and proof needed. Before any probe, interpretation or material evidence claim, including status, use [operation and claim scope](references/acceptance-and-evidence.md#operation-and-claim-scope).
-4. Use `$how` for non-trivial implementation, diagnosis, code behaviour review or explanation. Keep the source provenance and revision. For status-only checks or monitoring, read host results directly for the exact subject/revision. Load `$how` only when explaining a cause or interpreting behaviour. Stay within scope because status alone does not authorize diagnosis or repair.
+4. Use `$how` for non-trivial implementation, diagnosis, code behaviour review or explanation. Retain the source-provenance result and revision in the working plan. For status-only checks or monitoring, read host results directly for the exact subject/revision. Load `$how` only when explaining a cause or interpreting behaviour. Stay within scope because status alone does not authorize diagnosis or repair.
 5. Use `$why` when historical intent or the rationale for a constraint could change the decision.
 6. Select `$blast-radius` to resolve an actual mapping question about ownership, consumers, contracts, data, releases or repositories. A known setting, growth estimate, branch or unknown CI failure alone supplies no such question. Reassess after discovery.
 
@@ -27,7 +27,7 @@ Apply these rules in order. Confirm prerequisites separately before acting.
 | Condition | Decision |
 | --- | --- |
 | Inspection, assessment, diagnosis, review, explanation or monitoring only | Read-only. No implementation permissions. |
-| Non-trivial implementation, including authorized repairs and verifier maintenance | Use the implementation permissions above. Include CI follow-through for authorized PR delivery unless excluded. |
+| Non-trivial implementation, including authorized repairs and verifier maintenance | Use the implementation permissions above. Include CI follow-through only when the delivery policy and user scope authorize it. With a local-only default, permission to create a PR alone does not authorize CI follow-through. |
 | Restricted stages | Remove the named stage and its dependents. Preserve upstream permissions. No push still permits an otherwise authorized commit. No CI leaves PR delivery intact. |
 | Existing PR | When the task already names an existing pull request, continue that PR. Withhold `open-pull-request`. Never create a duplicate unless the user explicitly asks for another PR. |
 | Authorized new PR delivery | Include `open-pull-request`. A branch or reference to a resulting PR alone establishes no existing PR. Check the host before creation and switch to update if a match exists. |

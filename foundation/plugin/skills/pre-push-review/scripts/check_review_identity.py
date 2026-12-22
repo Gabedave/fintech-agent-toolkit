@@ -10,7 +10,7 @@ import sys
 
 def main(args):
     if len(args) < 2:
-        raise SystemExit("Supply the original snapshot ID and an independent copy.")
+        raise SystemExit("Supply the full original ID followed by an independent copy or its hex digits in eight-character groups.")
     source, *parts = args
     if not re.fullmatch(r"(?:sha256:[0-9a-fA-F]{64}|[0-9a-fA-F]{40})", source):
         raise SystemExit("Expected a sha256: digest or full Git commit ID.")
