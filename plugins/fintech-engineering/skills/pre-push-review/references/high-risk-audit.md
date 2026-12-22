@@ -4,15 +4,19 @@ Read this reference only when the candidate is high risk.
 
 ## Plan the review
 
-For a standalone review of supplied artifacts, determine which obligations belong to this task. Audit all seven areas against the supplied requirements and actual implementation. A bounded exercise without a production edit has no preceding production change to document. Keep the full readiness requirement for production implementation.
+For a standalone review of supplied artifacts, determine which obligations belong to this task. Audit all seven areas against the supplied requirements and actual implementation. A bounded exercise without a production edit has no preceding production change to document. Keep the full readiness requirement for production implementation. In structured records use `not-required` when an ADR obligation does not apply. Use `skipped` when the implementation review assessed and declined an optional record, with a concrete reason. A missing required ADR remains a blocker.
 
 Count discovery against the command budget. Read the required references and permitted sources together, with line numbers for the candidate. Reserve separate calls for the baseline and each necessary probe. Use the documented commands directly with literal arguments. Avoid temporary files, nested scripts and generated command wrappers in a read-only environment. Run the baseline checks once and exercise the changed behaviour through the documented interface with a distinguishing input. Inspect the exit status, actual output and side effects together. A shell startup warning can coexist with successful execution. Check the end of the output for the result before declaring a command blocked. If the result is missing or contradictory, keep that limitation explicit.
+
+## Bind the review to its source
+
+For a supplied immutable snapshot, carry its exact identifier from intake to handoff. When permitted within the command budget, use the [identity check](../scripts/check_review_identity.py) before the baseline. Run `python3 -I -B scripts/check_review_identity.py ORIGINAL COPY` with the script path relative to this skill's SKILL.md. Take both arguments independently from the original authoritative value. Pass only literal full Git IDs or prefixed SHA-256 digests. Compare its two output fields to the original and reuse them verbatim. It checks format and transcription consistency only. A mismatch requires reconciliation with the source. Never infer artifact integrity from two matching copies. For a changed candidate, establish both revisions separately and repeat affected checks.
 
 ## Audit the evidence
 
 The pre-edit implementation-readiness table is an input to this audit, not a parallel approval system. Reuse its named reproductions and tests, then account for every area below. For each area retain the authoritative invariant, changed seam, executable evidence, and `confirmed`, `not-applicable`, `unverified`, or `failed` status. A `not-applicable` entry needs brief disqualifying domain evidence; do not silently omit an area.
 
-- states, allowed transitions, and terminal states;
+- states, allowed transitions, and terminal states, including derived outcomes and classifications even when the operation persists nothing;
 - ownership, authorization, tenant boundaries, and competing actors;
 - transaction, commit, and rollback boundaries;
 - known success, known failure, and unknown external outcomes;
@@ -28,5 +32,5 @@ Apply verdict precedence consistently. A reproduced Critical or Major blocker, f
 
 - Anchor each defect at the first changed line responsible for the failure. For a missing operation, cite the branch or call where it should occur. Explain downstream symptoms separately. Compare numbered source with the baseline before citing a line.
 - Reconcile the observed state with the complete expected state from the requirement. A blocking finding must identify the failed criterion and affected invariant. Include reproducible evidence and a remediation direction. Every initial blocker remains `pending` until a response has been reviewed, even when the defect is certain.
-- Copy supplied snapshot identities verbatim, including the prefix. Treat the supplied value as a single literal. Compare each copy directly to the source from the first group through the last. Equal length and two matching copies can still hide a transcription error. For an immutable review both fields must match the original exactly. Check every status against its own allowed vocabulary and confirm the verdict and consensus agree with the evidence.
+- Copy supplied snapshot identities verbatim, including the prefix. For an immutable review both fields must match the original exactly. Check the full value in eight-character groups before returning it. Check every status against its own allowed vocabulary and confirm the verdict and consensus agree with the evidence.
 - For structured handoff, check required keys at each level, including limitations even if empty. Keep entries concise. Check quoted values, escaped evidence and closing delimiters before sending.

@@ -1,14 +1,14 @@
 {
   "schema_version": 2,
   "canonical_repository": "https://github.com/Gabedave/fintech-agent-toolkit",
-  "source_commit": "ae82a6e38d866dd3c274cce1071077e9eb495019",
+  "source_commit": "28d2e2f000eb5aa24797147398041e671354f1be",
   "plugin_name": "fintech-engineering",
   "plugin_version": "0.2.47",
   "foundation": {
     "repository": "https://github.com/Gabedave/fintech-agent-toolkit",
     "version": "1.0.47",
-    "commit": "ae82a6e38d866dd3c274cce1071077e9eb495019",
-    "digest": "b7cbf89a2c676e2ac28bbab2f6c86bb4d54ad15927070b613a63ba9624db47db",
+    "commit": "28d2e2f000eb5aa24797147398041e671354f1be",
+    "digest": "5faf55b4a7b71bd365e7248801150e60f7ac0196f9c7bae4df8fc8b49e633eaa",
     "digest_scope": "plugin-build-v1"
   },
   "adapter_revision": "1.0.14",
@@ -71,7 +71,7 @@
       "mode": "0644"
     },
     "skills/fintech-mode/SKILL.md": {
-      "sha256": "2280c1d3d0e01ca29d24e3fd193251ab8aaedbcd6dae04d4be598f32c739c44e",
+      "sha256": "d61b5f92a29f5964d3d58f01fafc828bf55a1e6e288a266266f3b12667915357",
       "mode": "0644"
     },
     "skills/fintech-mode/agents/openai.yaml": {
@@ -187,7 +187,7 @@
       "mode": "0644"
     },
     "skills/pre-push-review/references/high-risk-audit.md": {
-      "sha256": "44730e0bb29db95f763bef4127db078f4a9888c712ffbe4d4d5596a93d6f52a9",
+      "sha256": "833f79ae6ecbd3e1cb6573ac8e9a7b3a78ac67f0ea598b2b1dfb02b52bc3ecb3",
       "mode": "0644"
     },
     "skills/pre-push-review/references/review-protocol.md": {
@@ -196,6 +196,10 @@
     },
     "skills/pre-push-review/references/toolkit-verification.md": {
       "sha256": "883d4e63fbd019bfd4552496b1b63630540c6d4a2af58df7ec456a7a7d80db43",
+      "mode": "0644"
+    },
+    "skills/pre-push-review/scripts/check_review_identity.py": {
+      "sha256": "31c49061d29d8e8f7a82cf67df7a46b7c6850d69df8da680dc7cbfa2b68efbf8",
       "mode": "0644"
     },
     "skills/reflect/SKILL.md": {
@@ -235,5 +239,5 @@
       "mode": "0644"
     }
   },
-  "content_digest": "6d92d4663b33d41e86a50048afee00f70babfaffe9b07c17b37a86f64910baf0"
+  "content_digest": "55268b8731a5b819e4d7c7e6cfe1a6aac19680b810f0abeab9b39707aeebef74"
 }
