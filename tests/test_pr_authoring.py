@@ -65,3 +65,38 @@ class AuthoringContract(unittest.TestCase):
                 body = path.read_text()
                 self.assertIn(link_or_term, body)
                 self.assertIn(rule, body)
+
+
+class ImmutableReviewIdentity(unittest.TestCase):
+    def check_copy(self, *values):
+        import subprocess
+        import sys
+
+        script = SKILLS / "pre-push-review/scripts/check_review_identity.py"
+        self.assertTrue(script.is_file())
+        return subprocess.run(
+            [sys.executable, "-I", "-B", str(script), *values],
+            capture_output=True, text=True, check=False,
+        )
+
+    def test_exact_copy_preserves_both_fields(self):
+        import json
+
+        for source in ("sha256:" + "aB123456" * 8, "abcd" * 10):
+            with self.subTest(source=source):
+                result = self.check_copy(source, source)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                self.assertEqual(json.loads(result.stdout), {
+                    "candidate_snapshot": source, "final_snapshot": source,
+                })
+
+    def test_incomplete_or_inconsistent_input_yields_no_identity(self):
+        source = "sha256:" + "01234567" * 8
+        for values in ((source,), (source[:-1], source[:-1]),
+                       (source, source.replace("12", "21", 1)),
+                       (source, source[7:]), ("bad", "bad")):
+            with self.subTest(values=values):
+                result = self.check_copy(*values)
+                self.assertNotEqual(result.returncode, 0)
+                self.assertNotIn(source, result.stderr)
+                self.assertEqual(result.stdout, "")

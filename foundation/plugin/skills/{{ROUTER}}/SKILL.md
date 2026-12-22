@@ -41,7 +41,7 @@ Determine PR lifecycle **after** applying delivery restrictions.
 | Scope | Lifecycle |
 | --- | --- |
 | Existing PR, including read-only work | Check identity and base. Track CI on its latest head only when in scope. |
-| Planned PR delivery | Resolve the default, record any explicit override and verify the actual head and base after publication. |
+| Planned PR delivery | Authorize opening a PR under the delivery policy unless an existing PR is identified. A reviewed branch alone establishes no PR. Verify the actual head and base after publication. |
 | Neither | All PR lifecycle fields are `not-applicable`, including the default branch check, base selection, CI revision and merge gate. Keep merge and deployment withheld in the ledger. |
 
 Keep unestablished stages conditional or withheld. When a local change cannot be published because commit or push is withheld, a potential future PR does not count as planned delivery. Local review, a branch and a comparison point do not activate a PR lifecycle.
@@ -70,7 +70,7 @@ For non-trivial changes, read [the shared decision-record policy](../architect/r
 
 ## Execute in verifiable slices
 
-For non-trivial implementation, start the [criterion record](references/pr-authoring.md#criterion-record) before editing and update it after each slice. Evidence notes alone never trigger a decision trail. A bounded single-session repair within an accepted decision in one repository needs only ordinary task notes unless a continuity trigger above applies. For PR delivery draft the description from that record before independent review.
+For non-trivial implementation, start the [criterion record](references/pr-authoring.md#criterion-record) before editing and update it after each slice. Evidence notes alone never trigger a decision trail. A bounded single-session repair in one repository needs only ordinary task notes unless a continuity trigger above applies. Selecting a target branch or updating a PR alone neither maps a release dependency nor authorizes a shared decision trail. For PR delivery draft the description from that record before independent review.
 
 - Demonstrate a defect before changing its cause when practical.
 - Implement the smallest coherent slice through a stable public seam.
