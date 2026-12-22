@@ -126,3 +126,42 @@ class InstalledReviewPath(unittest.TestCase):
         installed = "/".join(("$CODEX_HOME/plugins/cache", profile["marketplace"],
                               plugin, profile["plugin_version"], relative))
         self.assertIn(installed, entry.split("---", 2)[1])
+
+    def test_audit_command_points_to_bundled_helper(self):
+        import json
+        import shlex
+        import subprocess
+        import sys
+        import tempfile
+
+        root = SKILLS.parents[2]
+        for name in ("gabedave", "example"):
+            path = root / "profiles" / (name + ".json")
+            profile = json.loads(path.read_text())
+            with self.subTest(name=name), tempfile.TemporaryDirectory() as tmp:
+                output = Path(tmp).resolve() / "output"
+                subprocess.run([
+                    sys.executable, "-B", str(root / "foundation/render.py"),
+                    "--profile", str(path), "--output", str(output),
+                    "--source-commit", "1" * 40,
+                ], capture_output=True, check=True)
+                plugin = profile["plugin_name"]
+                home = Path(tmp).resolve() / "codex home"
+                cache = home / "plugins/cache" / profile["marketplace"] / plugin
+                cache.mkdir(parents=True)
+                installed = cache / profile["plugin_version"]
+                (output / "plugins" / plugin).rename(installed)
+                skill = installed / "skills/pre-push-review"
+                audit = (skill / "references/high-risk-audit.md").read_text()
+                lines = [line for line in audit.splitlines() if line.startswith("python3 -I -B ")]
+                self.assertEqual(len(lines), 1)
+                command = shlex.split(lines[0].replace("$CODEX_HOME", str(home)))
+                helper = skill / "scripts/check_review_identity.py"
+                self.assertEqual(command[:4], ["python3", "-I", "-B", str(helper)])
+                blocks = ["1234abcd"] * 8
+                snapshot = "sha256:" + "".join(blocks)
+                result = subprocess.run(
+                    [sys.executable, *command[1:4], snapshot, *blocks],
+                    capture_output=True, text=True, check=True, cwd=home,
+                )
+                self.assertEqual(json.loads(result.stdout)["final_snapshot"], snapshot)

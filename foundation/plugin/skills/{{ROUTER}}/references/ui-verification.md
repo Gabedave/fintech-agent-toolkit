@@ -36,6 +36,8 @@ For a visible defect capture comparable before and after states where practical.
 
 Inspection alone leaves uploads, PR edits and cleanup unauthorized.
 
+Keep transfer capability, retry inspection and final publication proof separate. The pre-transfer saved-state check applies only when resuming an earlier attempt. It is inapplicable on a first upload or when no transfer remains. Knowing the CLI supports attachments says nothing about the saved PR body. Always verify the final publication.
+
 Track each upload separately from the saved description. An upload receipt proves a file exists. After an interrupted transfer, inspect the saved PR body before transferring anything else, even if some URLs are known. Reuse those URLs. A plan to inspect later leaves that check outstanding.
 
 Derive overall completion from the current evidence. If any required check is blocked, blocked takes precedence over pending. Otherwise use pending while uploads or checks remain, and verified only after all required checks pass. A saved URL alone cannot establish rendering or access.

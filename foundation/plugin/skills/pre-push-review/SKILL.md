@@ -11,7 +11,7 @@ Read required files together from `references/` beside this file. Reserve comman
 
 1. Read applicable repository instructions and recover the independently fixed acceptance criteria.
 2. Inspect the complete intended diff, including untracked files, against the correct merge base.
-3. Exclude unrelated work. Record the commit or diff identity. Reserve one permitted call to check supplied immutable IDs with `scripts/check_review_identity.py`.
+3. Exclude unrelated work. Record the commit or diff identity. Reserve one permitted call for the audit’s immutable ID check.
 4. For PRs, independently resolve the default and selected base. Inspect all candidate commits and the full diff against that base. Require a user or ticket override for other targets. Unexplained branch-only commits block readiness.
 5. Classify risk as low, medium, or high. Authentication, authorization, money movement, schemas, migrations, concurrency, destructive operations, and infrastructure are high risk.
 6. For high risk, read [the audit](references/high-risk-audit.md) with the review protocol before running checks. Complete it before verdict. Reuse pre-edit evidence. Prose cannot replace missing proof.

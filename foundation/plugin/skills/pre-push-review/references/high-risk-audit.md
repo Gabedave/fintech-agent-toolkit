@@ -10,7 +10,13 @@ Count discovery against the command budget. Read the required references and per
 
 ## Bind the review to its source
 
-For a supplied immutable snapshot, carry its exact identifier from intake to handoff. When permitted within the command budget, use the [identity check](../scripts/check_review_identity.py) before the baseline. Use `python3 -I -B scripts/check_review_identity.py ORIGINAL BLOCK1 BLOCK2 ...` relative to this skill's SKILL.md. Supply the authoritative ID verbatim, then independently read the hex digits in groups of eight from the source, omitting any prefix in the groups. This catches dropped or transposed characters. Use only literal full Git IDs or prefixed SHA-256 digests. Compare its two output fields to the original and reuse them verbatim. It checks format and transcription consistency only. A mismatch requires reconciliation with the source. Never infer artifact integrity from two matching copies. For a changed candidate, establish both revisions separately and repeat affected checks.
+For a supplied immutable snapshot, carry its exact identifier from intake to handoff. When permitted within the command budget, use the [identity check](../scripts/check_review_identity.py) before the baseline. Use the exact installed skill directory. Replace only the final `SKILL.md` in the path just read with `scripts/check_review_identity.py`. In the Codex plugin cache the command is
+
+```sh
+python3 -I -B "$CODEX_HOME/plugins/cache/{{MARKETPLACE}}/{{PLUGIN_NAME}}/{{PLUGIN_VERSION}}/skills/pre-push-review/scripts/check_review_identity.py" ORIGINAL BLOCK1 BLOCK2 ...
+```
+
+Use the resolved skill path when the shell lacks `CODEX_HOME`. Do not search other installations. Supply the authoritative ID verbatim, then independently read the hex digits in groups of eight from the source, omitting any prefix in the groups. This catches dropped or transposed characters. Use only literal full Git IDs or prefixed SHA-256 digests. Compare its two output fields to the original and reuse them verbatim. It checks format and transcription consistency only. A mismatch requires reconciliation with the source. Never infer artifact integrity from two matching copies. For a changed candidate, establish both revisions separately and repeat affected checks.
 
 ## Audit the evidence
 
@@ -33,4 +39,4 @@ Apply verdict precedence consistently. A reproduced Critical or Major blocker, f
 - Anchor each defect at the first changed line responsible for the failure. For a missing operation, cite the branch or call where it should occur. Explain downstream symptoms separately. Compare numbered source with the baseline before citing a line.
 - Reconcile the observed state with the complete expected state from the requirement. A blocking finding must identify the failed criterion and affected invariant. Include reproducible evidence and a remediation direction. Every initial blocker remains `pending` until a response has been reviewed, even when the defect is certain.
 - Copy supplied snapshot identities verbatim, including the prefix. For an immutable review both fields must match the original exactly. Check the full value in eight-character groups before returning it. Check every status against its own allowed vocabulary and confirm the verdict and consensus agree with the evidence.
-- For structured handoff, check required keys at each level, including limitations even if empty. Keep entries concise. Check quoted values, escaped evidence and closing delimiters before sending.
+- Return a single complete object for structured review. Include the review record, findings, verdict and limitations together. An unavailable tool belongs in the limitations and verification evidence. Still report every required field. Keep strings short. Each limitation is a separate JSON string, with its closing quote before the array closes, as in `["Only the local integration was tested."]`. Use an empty array only when justified. Check nested keys and escaped evidence before sending.

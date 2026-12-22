@@ -83,6 +83,10 @@ class CompanyDeliveryPolicy(unittest.TestCase):
                 policy = 'Default delivery: ' + profile['delivery_default'] + '.'
                 self.assertIn('references/playbooks.md#delivery-and-authorization', router)
                 self.assertIn(policy, playbooks)
+                self.assertIn(policy, router)
+                contract = json.loads((skill / "references/routing-contract.json").read_text())
+                actions = contract["authorization"]["implementation_delivery_actions"]
+                self.assertIn(" — " + ", ".join(f"`{action}`" for action in actions) + ".", router)
                 self.assertNotIn('pair every non-trivial production repository-editing playbook', playbooks)
                 if profile['delivery_default'] == 'local-only':
                     self.assertIn('Only local editing is included by default', playbooks)
