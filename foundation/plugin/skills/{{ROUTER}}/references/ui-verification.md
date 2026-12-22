@@ -17,6 +17,21 @@ For exact visual-parity claims, capture a fixed baseline before the change and c
 
 Use isolated non-production identities and safe data. Keep customer records, credentials, biometric material, payment references, and sensitive traces out of evidence and pull requests. If the app or required device cannot run, record the blocker; do not label a source test or another platform as runtime confirmation.
 
+## Runtime coverage
+
+Classify each claim by the environment actually exercised.
+
+| Level | Scope | Evidence |
+| --- | --- | --- |
+| 1 | Component test | Assertions on isolated logic or rendering |
+| 2 | Runtime harness | Real component in a test shell, with synthetic navigation or dependencies |
+| 3 | Application journey | Enter through the actual app, navigate the affected flow with synthetic data and inspect the result |
+| 4 | Integrated journey | Drive that app through the isolated backend and verify its resulting durable effects |
+
+For consequential customer-facing changes target at least level 3. Require level 4 when the integration carries material risk. Separate client and server tests cannot jointly establish a level 4 run. Record a missing level as a gap and keep required proof incomplete. Name the actual external doubles even at level 4.
+
+For a visible defect capture comparable before and after states where practical. For important multi-step flows use ordered screenshots or a recording. Caption the action, expectation and observation in visible prose. After each revision check changes to the flow, dependencies, fixture and build. Recapture affected states on the final relevant revision. Label superseded images as historical, retain their original identity and never use them to confirm the final behaviour.
+
 ## Publish review captures
 
 Inspection alone leaves uploads, PR edits and cleanup unauthorized.

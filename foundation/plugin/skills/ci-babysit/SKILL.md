@@ -48,6 +48,8 @@ If the user asked to fix the pull request, change the smallest root cause in the
 
 ## Completion
 
+For PR delivery reconcile the [hosted evidence](../{{ROUTER}}/references/pr-authoring.md#hosted-readback) against the current head and final checks. Respect read-only scope.
+
 For authorized PR delivery, make completed draft work ready for review and read back that state when all material evidence is confirmed. Retain draft only for an explicit user request or a named genuine blocker, with the next action recorded. A check-only or read-only request does not authorize changing draft state.
 
 Report merge-ready only when the latest SHA has no known blocking review thread, conflict, or required-check failure and every required aggregate/input is confirmed. A missing aggregate or unintegrated product check is an explicit integration limit. List skipped, neutral, pending, and unavailable evidence separately. Never merge, deploy, dismiss review, or weaken branch protection without explicit authorization.
