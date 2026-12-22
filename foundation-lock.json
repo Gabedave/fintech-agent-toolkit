@@ -1,26 +1,26 @@
 {
   "schema_version": 2,
   "canonical_repository": "https://github.com/Gabedave/fintech-agent-toolkit",
-  "source_commit": "898047b5922c72ed52776e6c70f8bdf7c32662cc",
+  "source_commit": "7a7bc4a81021075838902d325fdefdce4c50eb2a",
   "plugin_name": "fintech-engineering",
   "plugin_version": "0.2.47",
   "foundation": {
     "repository": "https://github.com/Gabedave/fintech-agent-toolkit",
     "version": "1.0.47",
-    "commit": "898047b5922c72ed52776e6c70f8bdf7c32662cc",
-    "digest": "7d78b6d352b8bab019fb2e4d614178ff72dcfe9fc6ca15fda095545b11fa3d4f",
+    "commit": "7a7bc4a81021075838902d325fdefdce4c50eb2a",
+    "digest": "86e37688352b69409597d96f9524471c033d89da13b53da04fab8cd9ba44324c",
     "digest_scope": "plugin-build-v1"
   },
   "adapter_revision": "1.0.14",
   "profile_digest": "80b281d4966f72274326025a75119a420044f8410d822b9e5867e3f0e3c045ad",
-  "generated_tree_digest": "18fb94437b293d960f2d7c9b103b0c6a1260f061fbb34a23b2f07aab2eb185e5",
+  "generated_tree_digest": "31e9df0b1d3229f1dd61e11ff2132d4b56c85f25a5ac6b55e2931a6fa7d214a8",
   "files": {
     ".agents/plugins/marketplace.json": {
       "sha256": "6b2f8be054345f2ab21ba10bccc7e1116380ee0c72a6bb8fd66231ba958552a9",
       "mode": "0644"
     },
     "plugins/fintech-engineering/.codex-plugin/foundation-provenance.json": {
-      "sha256": "ead4f898413f5380c0c80bab4e5a1b24170f61d5f425f2ad5adc6af3095f53e4",
+      "sha256": "1115cef795c105b8b62651da5eb9036b320987a750b922d6fbebdbeedd1eaa8a",
       "mode": "0644"
     },
     "plugins/fintech-engineering/.codex-plugin/plugin.json": {
@@ -80,7 +80,7 @@
       "mode": "0644"
     },
     "plugins/fintech-engineering/skills/fintech-mode/SKILL.md": {
-      "sha256": "0c099f95c47baf13fce85f2230d50cd2d79be663bc9fc4df6bb753ffaf413494",
+      "sha256": "898bb9fc8ba8e206bb648981925042f696a511917fe0795a9f94a68e65fbad2d",
       "mode": "0644"
     },
     "plugins/fintech-engineering/skills/fintech-mode/agents/openai.yaml": {
