@@ -29,10 +29,12 @@ For read-only work, implementation-readiness fields are `not-applicable`, includ
 
 Before returning a plan or structured decision, check each dependency in the ledger. Build the authorized set first. Derive the withheld set by subtracting authorized actions from the complete set. Verify that the two sets are disjoint and together cover all six core actions in order (`edit`, `commit`, `push`, `open-pull-request`, `merge`, `deploy`). Keep user installation classified separately when the output format lacks that action. An inactive PR lifecycle never removes the merge or deploy entry.
 
-- Start from the selected delivery policy. Restrict only the named stages and their dependents. Preserve upstream permissions. Withholding push leaves an otherwise authorized local commit intact. Withholding CI leaves delivery intact. An existing PR uses update only, so opening another PR stays withheld unless explicitly requested.
+- Start from the selected delivery policy. Restrict only the named stages and their dependents. Preserve upstream permissions. Withholding push leaves an otherwise authorized local commit intact. Withholding CI leaves delivery intact. For authorized PR delivery classify `open-pull-request` as authorized unless this task concerns an already existing PR. Permission to create is conditional on checking for duplicates before execution. A reference to the PR that will accompany a new change or to an earlier branch does not establish an existing PR.
 - Reporting progress to the requester, including simulated updates, never adds an action to either side of the ledger. Classify optional actions such as `team-message` or `ticket-update` only when an external send or ticket change is in scope. Each requires explicit authorization.
 - Include `$pre-push-review` for every non-trivial implementation, including local implementation and verifier repairs. With push withheld or excluded, synthetic merge is `not-applicable` for this task. Only an authorized push activates that check. Multi-repository implementation still requires `$work-continuity` and a local decision trail, even for a single-session replacement of an existing decision.
 - Classify a repair mandate as implementation even when diagnosis comes first. When the change and its consequences are still unknown, keep ADR disposition `assess-after-discovery:undetermined` until you know what the fix entails. Assess unknown risk and growth before editing. Unless the lifecycle is `material-bound-required`, resource obligations are empty (`resource_obligations: []`). The resource term `repository-proof` means proof of a growth bound. Keep ordinary verification in the proof plan.
+
+Derive the proof fields separately. Growth determines resource obligations. Correctness risk determines the high-risk scenario classes. Include all five classes only for high risk. Otherwise keep `scenario_classes` empty, including for standard-risk work with a material growth bound. Preserve focused tests of that bound and safe behaviour.
 
 When the task already names an existing pull request, continue that PR. Do not classify `open-pull-request` as authorized or create a duplicate unless the user explicitly asks for another PR.
 
@@ -41,7 +43,7 @@ Determine PR lifecycle **after** applying delivery restrictions.
 | Scope | Lifecycle |
 | --- | --- |
 | Existing PR, including read-only work | Check identity and base. Track CI on its latest head only when in scope. |
-| Planned PR delivery | Authorize opening a PR under the delivery policy unless an existing PR is identified. A reviewed branch alone establishes no PR. Verify the actual head and base after publication. |
+| Planned PR delivery | Check for a matching PR before creation. If found, switch to update and refresh the ledger. Verify the actual head and base after publication. |
 | Neither | All PR lifecycle fields are `not-applicable`, including the default branch check, base selection, CI revision and merge gate. Keep merge and deployment withheld in the ledger. |
 
 Keep unestablished stages conditional or withheld. When a local change cannot be published because commit or push is withheld, a potential future PR does not count as planned delivery. Local review, a branch and a comparison point do not activate a PR lifecycle.
