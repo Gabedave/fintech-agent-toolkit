@@ -4,7 +4,7 @@ For a mechanical change use a sentence on its effect and the direct check. Keep 
 
 ## Criterion record
 
-At acceptance, put one row per material outcome in the existing private work item notes or continuity record. Use the original requirement and the [evidence rules](acceptance-and-evidence.md). Reuse this record during implementation, independent review, publication and handoff. No extra tracked report.
+At acceptance, put one row per material outcome in the existing private task notes. Use a continuity record only when the work independently requires one. Use the original requirement and the [evidence rules](acceptance-and-evidence.md). Reuse these notes during implementation, independent review, publication and handoff. No extra tracked report.
 
 | Scenario and prior behaviour | Expected outcome | Observed result | Proof and limits | Status |
 | --- | --- | --- | --- | --- |
