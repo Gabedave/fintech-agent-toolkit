@@ -1,26 +1,26 @@
 {
   "schema_version": 2,
   "canonical_repository": "https://github.com/Gabedave/fintech-agent-toolkit",
-  "source_commit": "9d4168c9f30969bc278c1fc25c5ecc12cf1b97c5",
+  "source_commit": "7965f66a398449c1227c77770a4eba363a020fe4",
   "plugin_name": "fintech-engineering",
   "plugin_version": "0.2.47",
   "foundation": {
     "repository": "https://github.com/Gabedave/fintech-agent-toolkit",
     "version": "1.0.47",
-    "commit": "9d4168c9f30969bc278c1fc25c5ecc12cf1b97c5",
-    "digest": "84284649c7f3f249d690c4e8dc67d6c6f8724c41521745e7f85709664d532cbf",
+    "commit": "7965f66a398449c1227c77770a4eba363a020fe4",
+    "digest": "bf15828f86efdfe257cc2bd2bb70ceb930de22c0880f7738b45f950fd927787a",
     "digest_scope": "plugin-build-v1"
   },
   "adapter_revision": "1.0.14",
   "profile_digest": "80b281d4966f72274326025a75119a420044f8410d822b9e5867e3f0e3c045ad",
-  "generated_tree_digest": "23a393359d2a08c23663dd5ef92bd1bf50793e8988ebcd64ba23b088030e3ea2",
+  "generated_tree_digest": "7fd936b743cf1fcbab2a8df579858a2e1dfcf53f1af402243be378102cd0e73f",
   "files": {
     ".agents/plugins/marketplace.json": {
       "sha256": "6b2f8be054345f2ab21ba10bccc7e1116380ee0c72a6bb8fd66231ba958552a9",
       "mode": "0644"
     },
     "plugins/fintech-engineering/.codex-plugin/foundation-provenance.json": {
-      "sha256": "1cb556d3549dcd7fe8ccefe7ede86ff6418e6c56b2425dc3e9789c8a5dfd8d61",
+      "sha256": "8c834185df48c77d9367f0e1610e7512e27629cf82cb004c06079b93674d4797",
       "mode": "0644"
     },
     "plugins/fintech-engineering/.codex-plugin/plugin.json": {
@@ -80,7 +80,7 @@
       "mode": "0644"
     },
     "plugins/fintech-engineering/skills/fintech-mode/SKILL.md": {
-      "sha256": "aebeefbaa00c99d5e0a3512f697390e7c9858be6c4cf062605818079ed924823",
+      "sha256": "e562d57308232e64c236372e57d9020c4f36f2b5d3c7abe4e8b40f9d74d16726",
       "mode": "0644"
     },
     "plugins/fintech-engineering/skills/fintech-mode/agents/openai.yaml": {
@@ -96,7 +96,7 @@
       "mode": "0644"
     },
     "plugins/fintech-engineering/skills/fintech-mode/references/playbooks.md": {
-      "sha256": "c1699c9f5d7d2e6724600d0cb71902d38ff854955b83322adf3d885463eeb1fd",
+      "sha256": "d39e33e9084d43c0f327c7068ba71159b7a90d25b8a4321dbe880f57ea2e2392",
       "mode": "0644"
     },
     "plugins/fintech-engineering/skills/fintech-mode/references/playbooks/bug-fix.md": {

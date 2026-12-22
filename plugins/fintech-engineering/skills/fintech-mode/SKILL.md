@@ -65,6 +65,8 @@ Read the [playbook index and delivery policy](references/playbooks.md), then onl
 
 Apply these routing distinctions before selecting supporting skills:
 
+- Choose by intended behaviour. Introducing or changing a rule about which actor may perform an operation is a feature, even if only backend code changes. Restoring a violated existing rule is a bug fix. Use refactor only for structural changes that preserve observable behaviour, including permissions and side effects.
+
 - A spelling correction, formatting-only change, generated-file cleanup, or similarly bounded mechanical edit uses playbook `none` and no shared workflow skills. Run only the closest direct check. Auditing or repairing verifier-owned assets or a proof boundary is not this path, even when the edit is only a moved test path; when that repair is the requested outcome, use the verification-maintenance playbook.
 - Use investigation for a single status pass and long-running for monitoring to a persistent finish condition. For an existing PR, use `$ci-babysit` in `check` or `monitor` mode respectively. Its small scope does not make it a mechanical edit; retain direct host reads and load source-explanation skills only if diagnosis becomes authorized.
 - The primary playbook describes the user's requested outcome. Add another playbook only for a separate requested outcome with its own steps; selecting a supporting skill never adds its namesake playbook by itself.
