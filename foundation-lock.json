@@ -1,26 +1,26 @@
 {
   "schema_version": 2,
   "canonical_repository": "https://github.com/Gabedave/fintech-agent-toolkit",
-  "source_commit": "6b3bf36c42379c68d6a4e434bc07c7220f99b345",
+  "source_commit": "92a40e7e3804aa2bd106e297fd3e783922f8d9c8",
   "plugin_name": "fintech-engineering",
   "plugin_version": "0.2.47",
   "foundation": {
     "repository": "https://github.com/Gabedave/fintech-agent-toolkit",
     "version": "1.0.47",
-    "commit": "6b3bf36c42379c68d6a4e434bc07c7220f99b345",
-    "digest": "cd039b6fb0b9ca0796318c574ffe25754d7ac8deeaa969275ee74d9ed9ed0557",
+    "commit": "92a40e7e3804aa2bd106e297fd3e783922f8d9c8",
+    "digest": "b1edc12f8311998e2e8d85d3edbbf07763052319df78d1b384c9f194c3c5eb1f",
     "digest_scope": "plugin-build-v1"
   },
   "adapter_revision": "1.0.14",
   "profile_digest": "80b281d4966f72274326025a75119a420044f8410d822b9e5867e3f0e3c045ad",
-  "generated_tree_digest": "fbbd396b18d321a7f0240f99f8e94080cb09abdf679f98432855f6373a6b0b51",
+  "generated_tree_digest": "a782ee180bd4bfb9e31b36eb6fc31dd458b004cedca0657b189d1e1abfafaa19",
   "files": {
     ".agents/plugins/marketplace.json": {
       "sha256": "6b2f8be054345f2ab21ba10bccc7e1116380ee0c72a6bb8fd66231ba958552a9",
       "mode": "0644"
     },
     "plugins/fintech-engineering/.codex-plugin/foundation-provenance.json": {
-      "sha256": "aa812d22ade3dbb97a8c031446651533df588e6d362e7a014d91dbe9a89d7fe6",
+      "sha256": "616235078d67ba8d4551a3dd551b74ede4f034bc3a8429e4e72e84d60676423f",
       "mode": "0644"
     },
     "plugins/fintech-engineering/.codex-plugin/plugin.json": {
@@ -68,7 +68,7 @@
       "mode": "0644"
     },
     "plugins/fintech-engineering/skills/ci-babysit/SKILL.md": {
-      "sha256": "96868f37f72216e541bd571a78e46e71cebdf56c80bd973fa2b9e92742013cf6",
+      "sha256": "b1460e6322d7309c301392a44217a8e685a287ffd379e47efcd826c6feccce5f",
       "mode": "0644"
     },
     "plugins/fintech-engineering/skills/ci-babysit/agents/openai.yaml": {
@@ -80,7 +80,7 @@
       "mode": "0644"
     },
     "plugins/fintech-engineering/skills/fintech-mode/SKILL.md": {
-      "sha256": "ed0b4c6bdfa69dea196472a869375b4e04180d0a5d8bf8fbf8e193a9b90bfce6",
+      "sha256": "cf9daa6bbb09409cd7dd63caabfb489a5b86c4816397a75ae7b77db0f6b9fc89",
       "mode": "0644"
     },
     "plugins/fintech-engineering/skills/fintech-mode/agents/openai.yaml": {
@@ -92,7 +92,7 @@
       "mode": "0644"
     },
     "plugins/fintech-engineering/skills/fintech-mode/references/implementation-readiness.md": {
-      "sha256": "f0812f18ba7383a74b7ed00b33023c9f2030e8d48d77b67c3af5f00648db44ce",
+      "sha256": "eb807b75d27f8b8907b3591ac1723e45c84d9ad79403509738b27329d053e8ff",
       "mode": "0644"
     },
     "plugins/fintech-engineering/skills/fintech-mode/references/playbooks.md": {
@@ -104,7 +104,7 @@
       "mode": "0644"
     },
     "plugins/fintech-engineering/skills/fintech-mode/references/playbooks/ci-failure.md": {
-      "sha256": "e49a15bf69200f1365a240c54d18a754717c3130095a8d43fb1fbfe51a947fce",
+      "sha256": "020c0fba3edae9e3ec68435d9a45d835066ffd9c26552922c0bc09cfc3d16fdd",
       "mode": "0644"
     },
     "plugins/fintech-engineering/skills/fintech-mode/references/playbooks/feature.md": {
@@ -140,7 +140,7 @@
       "mode": "0644"
     },
     "plugins/fintech-engineering/skills/fintech-mode/references/playbooks/verification-maintenance.md": {
-      "sha256": "86d2d1ce7a3acc1dd6bd53948354fe173ddc625488373b839d0a473755cc66ea",
+      "sha256": "57d8fa28758fef53a6fb67812b062f76cc3696b5cf85120bda03982bf04347b4",
       "mode": "0644"
     },
     "plugins/fintech-engineering/skills/fintech-mode/references/pr-authoring.md": {
@@ -184,7 +184,7 @@
       "mode": "0644"
     },
     "plugins/fintech-engineering/skills/pre-push-review/SKILL.md": {
-      "sha256": "cb1871104a836ec6397d31ffa3a70fb55a40188e7a1d765b988d4fa5440fcfb0",
+      "sha256": "8ab24d659bdb13188ca72b1c868aeb57c8ee1064ed025359db87b4dcfd66f9b0",
       "mode": "0644"
     },
     "plugins/fintech-engineering/skills/pre-push-review/agents/openai.yaml": {
@@ -196,7 +196,7 @@
       "mode": "0644"
     },
     "plugins/fintech-engineering/skills/pre-push-review/references/high-risk-audit.md": {
-      "sha256": "77845f2ca1a14d1c55040d47ae86a769c791def160f8e49596d1714c32a07b4e",
+      "sha256": "44730e0bb29db95f763bef4127db078f4a9888c712ffbe4d4d5596a93d6f52a9",
       "mode": "0644"
     },
     "plugins/fintech-engineering/skills/pre-push-review/references/review-protocol.md": {
