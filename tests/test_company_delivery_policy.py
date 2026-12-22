@@ -87,6 +87,12 @@ class CompanyDeliveryPolicy(unittest.TestCase):
                 contract = json.loads((skill / "references/routing-contract.json").read_text())
                 actions = contract["authorization"]["implementation_delivery_actions"]
                 self.assertIn(" — " + ", ".join(f"`{action}`" for action in actions) + ".", router)
+                mechanical = contract["authorization"]["mechanical_edit_actions"]
+                self.assertEqual(mechanical, ["edit"])
+                direct = (skill / "references/playbooks/none.md").read_text()
+                for entry in (router, direct):
+                    self.assertIn("Start with `edit` only.", entry)
+                    self.assertIn("A commit requires separate authorization.", entry)
                 self.assertNotIn('pair every non-trivial production repository-editing playbook', playbooks)
                 if profile['delivery_default'] == 'local-only':
                     self.assertIn('Only local editing is included by default', playbooks)

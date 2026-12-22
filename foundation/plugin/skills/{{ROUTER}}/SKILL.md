@@ -27,8 +27,9 @@ Apply these rules in order. Confirm prerequisites separately before acting.
 | Condition | Decision |
 | --- | --- |
 | Inspection, assessment, diagnosis, review, explanation or monitoring only | Read-only. No implementation permissions. |
+| Requested mechanical edit (playbook `none`) | Start with `edit` only. A commit requires separate authorization. Withhold all ungranted delivery stages. |
 | Non-trivial implementation, including authorized repairs and verifier maintenance | Use the implementation permissions above. Include CI follow-through only when the delivery policy and user scope authorize it. With a local-only default, permission to create a PR alone does not authorize CI follow-through. |
-| Restricted stages | Remove the named stage and its dependents. Preserve upstream permissions. No push still permits an otherwise authorized commit. No CI leaves PR delivery intact. |
+| Restricted stages | Remove the named stage and its dependents. Preserve upstream permissions. A push restriction neither grants nor revokes commit permission. No CI leaves PR delivery intact. |
 | Existing PR | When the task already names an existing pull request, continue that PR. Withhold `open-pull-request`. Never create a duplicate unless the user explicitly asks for another PR. |
 | Authorized new PR delivery | Include `open-pull-request`. A branch or reference to a resulting PR alone establishes no existing PR. Check the host before creation and switch to update if a match exists. |
 | Separate authority | Merge, deploy and user installation each require explicit authorization. Include `ticket-update` or `team-message` only when in scope and require explicit permission. Reporting progress to the requester, including simulation, stays outside both action sets. |
