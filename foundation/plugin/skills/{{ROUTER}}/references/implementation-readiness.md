@@ -44,6 +44,8 @@ record the exposure as unresolved instead of calling the implementation ready.
 
 ## High-risk proof gate
 
+The scenario classes below record the complete high-risk gate. Include all five for high risk. Otherwise leave `scenario_classes` empty and record the necessary focused checks in the verification plan. Resource growth still needs its own evidence. For example, replica counts affect capacity and do not by themselves establish competing ownership.
+
 For high-risk work, put this table in the working plan and complete it before production edits:
 
 | Scenario class | Invariant | Executable evidence before editing |

@@ -1,21 +1,21 @@
 ---
 name: pre-push-review
-description: Review, repair, and verify local {{AUDIENCE}} changes before they are pushed for team review. Use automatically as the final quality gate after code, tests, migrations, configuration, or infrastructure change; do not use for read-only tasks unless explicitly requested.
+description: Review, repair, and verify {{AUDIENCE}} changes before push. Automatic final gate for code, tests, migrations, configuration or infrastructure changes. Read-only tasks require explicit request. Use the listed path verbatim. In Codex locate this skill at $CODEX_HOME/plugins/cache/{{MARKETPLACE}}/{{PLUGIN_NAME}}/{{PLUGIN_VERSION}}/skills/pre-push-review/SKILL.md.
 ---
 
 # Pre Push Review
 
-Read the required files together from `references/` beside this SKILL.md. Reserve commands for direct checks. Never claim defect-free software.
+Read required files together from `references/` beside this file. Reserve commands for direct checks. Never claim defect-free software.
 
 ## Scope and snapshot
 
 1. Read applicable repository instructions and recover the independently fixed acceptance criteria.
 2. Inspect the complete intended diff, including untracked files, against the correct merge base.
-3. Exclude unrelated user work and record the candidate commit or diff identity.
-4. When a pull request is requested, independently resolve the repository default and selected PR base, then inspect the candidate commit set and complete diff against that base. Require an explicit user or ticket source for a non-default target; unexplained branch-only commits block readiness.
+3. Exclude unrelated work. Record the commit or diff identity. Reserve one permitted call to check supplied immutable IDs with `scripts/check_review_identity.py`.
+4. For PRs, independently resolve the default and selected base. Inspect all candidate commits and the full diff against that base. Require a user or ticket override for other targets. Unexplained branch-only commits block readiness.
 5. Classify risk as low, medium, or high. Authentication, authorization, money movement, schemas, migrations, concurrency, destructive operations, and infrastructure are high risk.
 6. For high risk, read [the audit](references/high-risk-audit.md) with the review protocol before running checks. Complete it before verdict. Reuse pre-edit evidence. Prose cannot replace missing proof.
-7. When a design was contested or crossed a high-risk boundary, inspect its caller-facing model, considered alternatives, rejected directions, compatibility plan, and invalidation signals. This skill is the {{AUDIENCE}} replacement for a separate adversarial-review workflow.
+7. For contested or high-risk designs, inspect the caller-facing model, alternatives, rejected directions, compatibility plan, and invalidation signals. This skill replaces separate adversarial review.
 8. For high-risk implementation, require the completed pre-edit readiness table: definitive rejection, ambiguous outcome, replay/idempotency, concurrent ownership, and state/identity fencing, each bound to named executable evidence. A table first assembled after implementation is a workflow finding even when the final behavior is correct.
 
 ## Verify and review

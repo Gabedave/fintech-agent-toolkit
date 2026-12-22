@@ -100,3 +100,29 @@ class ImmutableReviewIdentity(unittest.TestCase):
                 self.assertNotEqual(result.returncode, 0)
                 self.assertNotIn(source, result.stderr)
                 self.assertEqual(result.stdout, "")
+
+    def test_independent_groups_preserve_order_and_width(self):
+        blocks = ["ab1338ef", "fed9741a", "97ee4210", "581ce809", "fea743ab",
+                  "acf71035", "1133579a", "cd479ba0"]
+        for prefix, groups in (("", blocks[:5]), ("sha256:", blocks)):
+            source = prefix + "".join(groups)
+            self.assertEqual(self.check_copy(source, *groups).returncode, 0)
+            for wrong in (groups[::-1], groups[:-1],
+                          [groups[0][1:], *groups[1:]], ["ba1338ef", *groups[1:]]):
+                result = self.check_copy(source, *wrong)
+                self.assertNotEqual(result.returncode, 0)
+                self.assertEqual(result.stdout, "")
+
+
+class InstalledReviewPath(unittest.TestCase):
+    def test_review_skill_advertises_its_generated_location(self):
+        import json
+
+        root = SKILLS.parents[2]
+        profile = json.loads((root / "profiles/gabedave.json").read_text())
+        plugin = profile["plugin_name"]
+        relative = "skills/pre-push-review/SKILL.md"
+        entry = (root / "plugins" / plugin / relative).read_text()
+        installed = "/".join(("$CODEX_HOME/plugins/cache", profile["marketplace"],
+                              plugin, profile["plugin_version"], relative))
+        self.assertIn(installed, entry.split("---", 2)[1])

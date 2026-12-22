@@ -8,6 +8,8 @@ Apply the company delivery policy before selecting delivery stages. {{DELIVERY_P
 
 Pair a non-trivial production repository-editing playbook with pull-request preparation and select `$ci-babysit` only when the company policy and user authorize publication and follow-through. A CI-only restriction leaves otherwise authorized pull-request delivery intact; a withheld commit or push also blocks downstream PR delivery that would require those unpublished commits. Never invent an empty or stale PR to preserve a downstream stage. Throwaway prototypes stay local unless the user separately asks to retain or publish them. Selecting delivery stages does not add the CI-failure playbook unless a failure must be diagnosed or repaired, and never grants merge or deploy authority.
 
+For authorized implementation delivery, distinguish the resulting PR from an existing one. A request to follow the resulting PR does not by itself identify an open PR. Include `open-pull-request` for new PR delivery. Resolve the matching repository and branch on the host before exercising that permission. Switch to update-only if the PR exists.
+
 Assess pull-request lifecycle applicability separately from general action permissions. When no pull request exists or is planned and the requested outcome has no pull-request delivery lifecycle, there is no such lifecycle to report; general merge/deployment prohibitions still apply. An existing or planned pull request retains the router's merge-authorization boundary even when execution is withheld.
 
 ## Select one workflow
