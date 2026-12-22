@@ -97,6 +97,9 @@ class CompanyDeliveryPolicy(unittest.TestCase):
                     self.assertIn('requested delivery includes edit, commit, push', playbooks)
                     self.assertIn('unless the user or repository narrows those stages', playbooks)
                 self.assertIn('when the company policy and user authorize', playbooks)
+                for instructions in (router, playbooks):
+                    self.assertIn("Withholding CI preserves PR preparation and hosted readback", instructions)
+                    self.assertIn("Select `$ci-babysit` separately", instructions)
                 ci = (skill.parent / 'ci-babysit/SKILL.md').read_text().split('---', 2)[1]
                 self.assertIn('authorized delivery includes CI follow-through', ci)
                 self.assertNotIn('Use for the default delivery', ci)
