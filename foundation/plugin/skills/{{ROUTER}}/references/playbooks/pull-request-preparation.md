@@ -2,7 +2,7 @@
 
 Read [delivery and authorization](../playbooks.md#delivery-and-authorization) before executing these steps, including direct entry.
 
-1. Resolve the repository's default branch from the authoritative host and choose it as the PR base unless the user or ticket explicitly names another target; record the source of any override.
+1. Resolve the repository's default branch from the authoritative host and choose it as the PR base unless the user or ticket explicitly names another target; record the source of any override. A report of the host default or a previously used base does not direct a deviation.
 2. Fetch the exact selected base, refresh or rebuild the candidate from it, and resolve conflicts deliberately. A local checkout, branch name, or earlier PR base does not select the target.
 3. Compare the candidate commit set and complete diff with the selected base. Remove unrelated branch history instead of retargeting it into the pull request.
 4. Confirm the worktree contains only the intended change and ordered, reviewable commits.

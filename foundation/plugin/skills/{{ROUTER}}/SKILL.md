@@ -51,7 +51,7 @@ A new or changed cross-component contract, lasting change to ownership or replac
 
 ## Determine PR lifecycle
 
-For an existing PR or planned PR delivery, resolve the repository default branch from the authoritative host before selecting or checking the base. Use the default unless the user or ticket explicitly names another target. Record both default and override. Use that base for the task branch. Track the exact latest head for CI when in scope.
+For an existing PR or planned PR delivery, resolve the repository default branch from the authoritative host before selecting or checking the base. Record the host default as `repository-default`. An earlier branch or historical base is context only. Naming the host default confirms that default. Use `explicit-user-or-ticket-override` only when the user or ticket directs delivery to a different target. Record the instruction and the override. Use that base for the task branch. Track the exact latest head for CI when in scope.
 
 For any existing or planned pull request, keep merge authorization as an explicit lifecycle boundary even when the user withholds or prohibits merge. An inactive merge execution step does not make that authorization boundary inapplicable.
 
@@ -86,7 +86,7 @@ For non-trivial implementation, start the [criterion record](references/pr-autho
 - After each behavior-changing slice, run the closest reliable check.
 - Discover and use `$REPO_ROOT/.agents/skills/verify-*` for application-specific verification.
 - For a user-facing UI change or publication of UI evidence, read [the UI evidence contract](references/ui-verification.md) before selecting checks or uploading captures. Carry its completed record into the pull request and final handoff.
-- Select a repository verifier only when its mapped application evidence directly covers the requested question or change. Repository presence alone is insufficient; a historical or process explanation does not select an application verifier unless current runtime behaviour must also be proved.
+- Select a repository verifier for its applicable checks or to plan an authorized repair. If discovery must identify the defect, select the affected repository’s verifier now and defer only feature selection. For an investigation require direct coverage of the question. Repository presence alone is insufficient; a historical or process explanation does not select an application verifier unless current runtime behaviour must also be proved.
 - Use `$maintain-verification` when a critical feature is unmapped, a verifier command or proof boundary changed, or source evidence suggests the verifier is stale.
 - Keep deterministic commands in repository scripts so humans, skills, and CI use the same path.
 - Treat flaky, skipped, or unavailable checks as unresolved evidence, not as passing results.
