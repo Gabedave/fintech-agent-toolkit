@@ -1,14 +1,14 @@
 {
   "schema_version": 2,
   "canonical_repository": "https://github.com/Gabedave/fintech-agent-toolkit",
-  "source_commit": "8e069870040a9a86ef776a2479ea84ab435d0e63",
+  "source_commit": "5d9c735e964f8032bf2ce2114fbd3cda8e54feae",
   "plugin_name": "fintech-engineering",
   "plugin_version": "0.2.47",
   "foundation": {
     "repository": "https://github.com/Gabedave/fintech-agent-toolkit",
     "version": "1.0.47",
-    "commit": "8e069870040a9a86ef776a2479ea84ab435d0e63",
-    "digest": "d747493094ae5c10e9d6a496e2a8b7872999755061acff91c977deef1fc4db27",
+    "commit": "5d9c735e964f8032bf2ce2114fbd3cda8e54feae",
+    "digest": "bf4bc17c407da844310d94e1722cbd930b7d34c4bd5b8eb324c1faf50a011385",
     "digest_scope": "plugin-build-v1"
   },
   "adapter_revision": "1.0.14",
@@ -71,7 +71,7 @@
       "mode": "0644"
     },
     "skills/fintech-mode/SKILL.md": {
-      "sha256": "da2c8234a27db97dbea6bfa2d2ccf4e74d11acbb7d4b0f3d7282543eb8853839",
+      "sha256": "732b3d2bee93e7fca2f9db51893a81818b259ee96da0f662d9437b670cfcac75",
       "mode": "0644"
     },
     "skills/fintech-mode/agents/openai.yaml": {
@@ -95,7 +95,7 @@
       "mode": "0644"
     },
     "skills/fintech-mode/references/playbooks/ci-failure.md": {
-      "sha256": "020c0fba3edae9e3ec68435d9a45d835066ffd9c26552922c0bc09cfc3d16fdd",
+      "sha256": "296bae068571c2a16bf43d8f584fb25a8a21477b20b39d5ce9df8c73f36584b5",
       "mode": "0644"
     },
     "skills/fintech-mode/references/playbooks/feature.md": {
@@ -123,7 +123,7 @@
       "mode": "0644"
     },
     "skills/fintech-mode/references/playbooks/pull-request-preparation.md": {
-      "sha256": "8923cd6310ef213cb84ba91e0a4368060440a7b431f0e003dcf1af7a27ab3d3d",
+      "sha256": "27a3ff72d6ff51731bd1e4463170e40266fa7cf727129968a6b5f3f214e01b66",
       "mode": "0644"
     },
     "skills/fintech-mode/references/playbooks/refactor.md": {
@@ -147,7 +147,7 @@
       "mode": "0644"
     },
     "skills/fintech-mode/references/ui-verification.md": {
-      "sha256": "a12d452b0a13dd0c4383ff271fb18b9b38a7fe85de1d8b9397aa60151cb4c0e2",
+      "sha256": "af2cdfcbd743e5d9b072355f30faf9b4fb7879e1f671bd1b29fba57aef735cf5",
       "mode": "0644"
     },
     "skills/how/SKILL.md": {
@@ -239,5 +239,5 @@
       "mode": "0644"
     }
   },
-  "content_digest": "73be03c8aca3a5da0ea537d0c71c793a86447ea3870a0996d4279a253aa42f08"
+  "content_digest": "4300ff6307c1b2056c47de048d6a4acd4c25c370ab4402070dfb2d9aeb013dff"
 }

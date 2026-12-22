@@ -40,7 +40,13 @@ Keep transfer capability, retry inspection and final publication proof separate.
 
 Track each upload separately from the saved description. An upload receipt proves a file exists. After an interrupted transfer, inspect the saved PR body before transferring anything else, even if some URLs are known. Reuse those URLs. A plan to inspect later leaves that check outstanding.
 
-Derive overall completion from the current evidence. If any required check is blocked, blocked takes precedence over pending. Otherwise use pending while uploads or checks remain, and verified only after all required checks pass. A saved URL alone cannot establish rendering or access.
+Record description, rendering and destination access separately. A saved URL alone cannot establish rendering or access. Compute completion last, using the first matching row. A blocked check and pending completion contradict each other because blocked takes precedence over pending.
+
+| Evidence now | Completion |
+| --- | --- |
+| Any required check is blocked, including unavailable rendering or destination access | `blocked` |
+| No blocker, but captures, uploads or required checks remain | `pending` |
+| Captures complete and every required check verified | `verified` |
 
 Keep generated review captures in ignored or temporary storage. For authorized publication, use labeled GitHub PR attachments; commit images only when they are intentional maintained assets or the user explicitly requests repository storage. Carry the evidence record above into the PR description and final handoff, including the captured revision, synthetic-data context, and limitations.
 
