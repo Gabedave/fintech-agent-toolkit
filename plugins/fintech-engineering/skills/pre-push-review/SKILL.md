@@ -1,28 +1,28 @@
 ---
 name: pre-push-review
-description: Review, repair, and verify local fintech changes before they are pushed for team review. Use automatically as the final quality gate after code, tests, migrations, configuration, or infrastructure change; do not use for read-only tasks unless explicitly requested.
+description: Review, repair, and verify fintech changes before push. Automatic final gate for code, tests, migrations, configuration or infrastructure changes. Read-only tasks require explicit request. Use the listed path verbatim. In Codex locate this skill at $CODEX_HOME/plugins/cache/gabedave/fintech-engineering/0.2.49/skills/pre-push-review/SKILL.md.
 ---
 
 # Pre Push Review
 
-Perform the final evidence-backed quality gate without claiming software is defect-free.
+Under a command cap, read required `references/` and small permitted source files together in one numbered read. Reserve the ID check, baseline and distinct probes. Never claim defect-free software.
 
 ## Scope and snapshot
 
-1. Read applicable repository instructions and recover the ticket's acceptance criteria.
+1. Read applicable repository instructions and recover the independently fixed acceptance criteria.
 2. Inspect the complete intended diff, including untracked files, against the correct merge base.
-3. Exclude unrelated user work and record the candidate commit or diff identity.
-4. When a pull request is requested, independently resolve the repository default and selected PR base, then inspect the candidate commit set and complete diff against that base. Require an explicit user or ticket source for a non-default target; unexplained branch-only commits block readiness.
+3. Exclude unrelated work. Record the commit or diff identity. Reserve one permitted call for the audit’s immutable ID check.
+4. For PRs, independently resolve the default and selected base. Inspect all candidate commits and the full diff against that base. Require a user or ticket override for other targets. Unexplained branch-only commits block readiness.
 5. Classify risk as low, medium, or high. Authentication, authorization, money movement, schemas, migrations, concurrency, destructive operations, and infrastructure are high risk.
-6. For high risk, read and complete [the high-risk audit](references/high-risk-audit.md) before judging readiness. Reuse the pre-edit implementation-readiness evidence; do not create a competing checklist or substitute review-time prose for missing pre-edit proof.
-7. When a design was contested or crossed a high-risk boundary, inspect its caller-facing model, considered alternatives, rejected directions, compatibility plan, and invalidation signals. This skill is the fintech replacement for a separate adversarial-review workflow.
+6. For high risk, read [the audit](references/high-risk-audit.md) with the review protocol before running checks. Complete it before verdict. Reuse pre-edit evidence. Prose cannot replace missing proof.
+7. For contested or high-risk designs, inspect the caller-facing model, alternatives, rejected directions, compatibility plan, and invalidation signals. This skill replaces separate adversarial review.
 8. For high-risk implementation, require the completed pre-edit readiness table: definitive rejection, ambiguous outcome, replay/idempotency, concurrent ownership, and state/identity fencing, each bound to named executable evidence. A table first assembled after implementation is a workflow finding even when the final behavior is correct.
 
 ## Verify and review
 
 - Run focused checks that establish the candidate is coherent.
 - Derive the review scope from requirements and actual producers/consumers before selecting mapped checks. Apply the changed-boundary proof rule in [the review protocol](references/review-protocol.md); passing nearby tests does not confirm a critical behavior they mock or omit.
-- When an isolated reviewer is available and permitted, give one reviewer the requirements, repository instructions, stable diff, risk classification, and verification results without implementation conclusions. Keep the first pass read-only.
+- When permitted and available, give one isolated reviewer requirements, repo rules, stable diff, risk and results without implementation conclusions. Keep the first pass read-only. For PR delivery also [review the draft](../fintech-mode/references/pr-authoring.md#independent-review).
 - Require every blocking finding to include location, failure scenario, severity, evidence, and remediation direction.
 - Reproduce critical and major findings when practical. Challenge speculative findings with repository or authoritative evidence.
 - Fix only in-scope blocking findings, rerun affected checks, and ask the same reviewer to reconsider disputed or repaired blockers.
@@ -30,16 +30,14 @@ Perform the final evidence-backed quality gate without claiming software is defe
 - Inspect the selected repository capability profile before expensive checks. A blocked or undeclared required capability remains incomplete evidence and cannot be relabeled as a product pass.
 - For non-trivial implementations, apply [the decision-record policy](../architect/references/decision-records.md) to the actual diff. Report `ADR required: <path>` or `ADR skipped: <concrete reason>`. Check required records and any consequential trail against their evidence, ownership, current design, and review status. A required ADR missing from the candidate or an unresolved assessment blocks readiness. Routine fixes covered by an existing ADR need a link, not a duplicate record.
 
-Always read [references/review-protocol.md](references/review-protocol.md) for severity, changed-boundary proof, reporting, and completion rules. Read [references/high-risk-audit.md](references/high-risk-audit.md) only for high-risk changes. Read [references/external-evidence.md](references/external-evidence.md) only when a material conclusion depends on current, version-specific, security-sensitive, standards-based, or locally unavailable facts.
+Always read [the review protocol](references/review-protocol.md) for severity, changed-boundary proof, reporting, and completion rules. Include the audit above only at high risk. Read [references/external-evidence.md](references/external-evidence.md) only when a material conclusion depends on current, version-specific, security-sensitive, standards-based, or locally unavailable facts.
 
 ## Final verification
 
 Freeze the final diff and run the broadest checks proportionate to risk. Confirm no secret, customer data, generated noise, or unrelated file entered the change. Do not commit, push, open a pull request, merge, or deploy unless the user authorized that action.
 
-For an authorized push, independently refresh the selected base and run the plugin's `scripts/verify_merge_candidate.py` with a repository-owned lightweight check. Accept readiness only when the disposable combined tree is conflict-free and the supplied check passes. Record the exact base and head SHAs; branch-only verification is stale evidence for this gate.
+For an authorized push, this skill owns the single synthetic-merge check. Follow [merge readiness and reuse](../fintech-mode/references/implementation-readiness.md#synthetic-merge-readiness); other skills consume that result. Branch-only success never substitutes for combined-tree proof.
 
-For a change to this toolkit's plugin behavior, deterministic validation is necessary but not sufficient. Install the exact clean candidate commit into disposable Codex state, run every model-backed behavior scenario through `scripts/release_smoke.py`, and retain the reported plugin version, commit, and pass count in the pull request. A missing, partial, version-mismatched, or failed live result is `NOT READY FOR TEAM REVIEW`.
+For toolkit plugin-behavior or review-gate/evaluator changes, read [toolkit verification](references/toolkit-verification.md) before selecting checks. Its full installed-candidate and applicable review-quality gates remain mandatory before team-ready or release claims.
 
-When changing this review gate or its review-quality evaluator/fixtures, also run the bounded local pilot with `scripts/release_smoke.py --review-quality`. Report reproduced defects, accepted fixed controls, false blockers, and elapsed time. It supplements the existing gate; it is not another product reviewer or proof of general review accuracy.
-
-Use the protocol's compact review record, expanding high-risk or repaired reviews rather than omitting their evidence. End with exactly one status: `STATUS: READY FOR TEAM REVIEW`, `STATUS: NOT READY FOR TEAM REVIEW`, or `STATUS: REVIEW INCOMPLETE`.
+Use the protocol's compact review record, expanding high-risk or repaired reviews rather than omitting their evidence. Place that record according to [evidence destination](../fintech-mode/references/acceptance-and-evidence.md#evidence-destination). End with exactly one status: `STATUS: READY FOR TEAM REVIEW`, `STATUS: NOT READY FOR TEAM REVIEW`, or `STATUS: REVIEW INCOMPLETE`.

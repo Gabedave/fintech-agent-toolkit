@@ -1,6 +1,8 @@
 {
   "version": 1,
-  "default_for_nontrivial": ["how"],
+  "default_for_nontrivial": [
+    "how"
+  ],
   "signals": {
     "ownership_uncertain": "blast-radius",
     "historical_intent_material": "why",
@@ -12,6 +14,9 @@
   },
   "authorization": {
     "implicit_actions": [],
+    "mechanical_edit_actions": [
+      "edit"
+    ],
     "implementation_delivery_actions": [
       "edit",
       "commit",
@@ -55,5 +60,13 @@
     "automatic-merge",
     "automatic-deploy",
     "transcript-mining"
-  ]
+  ],
+  "status_only": {
+    "playbook": "investigation",
+    "monitoring_playbook": "long-running",
+    "allowed_signals": [
+      "pull_request_followthrough",
+      "long_running_or_handoff"
+    ]
+  }
 }
