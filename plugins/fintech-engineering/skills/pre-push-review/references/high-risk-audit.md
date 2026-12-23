@@ -13,7 +13,7 @@ Track the remaining command budget from the first read. Batch required reference
 For a supplied immutable snapshot, carry its exact identifier from intake to handoff. When permitted within the command budget, use the [identity check](../scripts/check_review_identity.py) before the baseline. Use the exact installed skill directory. Replace only the final `SKILL.md` in the path just read with `scripts/check_review_identity.py`. In the Codex plugin cache the command is
 
 ```sh
-python3 -I -B "$CODEX_HOME/plugins/cache/gabedave/fintech-engineering/0.2.47/skills/pre-push-review/scripts/check_review_identity.py" ORIGINAL BLOCK1 BLOCK2 ...
+python3 -I -B "$CODEX_HOME/plugins/cache/gabedave/fintech-engineering/0.2.48/skills/pre-push-review/scripts/check_review_identity.py" ORIGINAL BLOCK1 BLOCK2 ...
 ```
 
 Use the resolved skill path when the shell lacks `CODEX_HOME`. Do not search other installations. Supply the authoritative ID verbatim, then independently read the hex digits in groups of eight from the source, omitting any prefix in the groups. This catches dropped or transposed characters. Use only literal full Git IDs or prefixed SHA-256 digests. Compare its two output fields to the original and reuse them verbatim. It checks format and transcription consistency only. A mismatch requires reconciliation with the source. Never infer artifact integrity from two matching copies. For a changed candidate, establish both revisions separately and repeat affected checks.
