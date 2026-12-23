@@ -46,6 +46,15 @@ class AuthoringContract(unittest.TestCase):
         self.assertIn("upload receipt", ui)
         self.assertIn("blocked takes precedence", ui)
 
+    def test_plan_distinct_observations_before_spending_the_command_budget(self):
+        review = SKILLS / "pre-push-review"
+        entry = (review / "SKILL.md").read_text().split("## Scope and snapshot")[0]
+        self.assertIn("required `references/` and small permitted source files together", entry)
+        self.assertIn("ID check, baseline and distinct probes", entry)
+        audit = (review / "references/high-risk-audit.md").read_text()
+        self.assertIn("independent cause", audit)
+        self.assertIn("report the gap", audit)
+
     def test_high_risk_record_checks_before_handoff(self):
         audit = (SKILLS / "pre-push-review/references/high-risk-audit.md").read_text()
         for rule in ("exit status", "first changed line", "verbatim", "pending",
@@ -107,7 +116,10 @@ class ImmutableReviewIdentity(unittest.TestCase):
         for prefix, groups in (("", blocks[:5]), ("sha256:", blocks)):
             source = prefix + "".join(groups)
             self.assertEqual(self.check_copy(source, *groups).returncode, 0)
+            if prefix:
+                self.assertNotEqual(self.check_copy(source, prefix + groups[0], *groups[1:]).returncode, 0)
             for wrong in (groups[::-1], groups[:-1],
+                          [groups[0] + groups[1], *groups[2:]],
                           [groups[0][1:], *groups[1:]], ["ba1338ef", *groups[1:]]):
                 result = self.check_copy(source, *wrong)
                 self.assertNotEqual(result.returncode, 0)

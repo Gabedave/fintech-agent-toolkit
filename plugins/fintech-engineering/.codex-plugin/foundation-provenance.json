@@ -1,21 +1,21 @@
 {
   "schema_version": 2,
   "canonical_repository": "https://github.com/Gabedave/fintech-agent-toolkit",
-  "source_commit": "63bdf274ed4546ff17f2fc8e87a54c6fbb1b9b62",
+  "source_commit": "1016f7d761fc42f2697c00019d6474fa05142409",
   "plugin_name": "fintech-engineering",
-  "plugin_version": "0.2.48",
+  "plugin_version": "0.2.49",
   "foundation": {
     "repository": "https://github.com/Gabedave/fintech-agent-toolkit",
-    "version": "1.0.48",
-    "commit": "63bdf274ed4546ff17f2fc8e87a54c6fbb1b9b62",
-    "digest": "092a5b89dbb67976da21074e1963e970e78bde3d95f82dceb1b2d33d08847a61",
+    "version": "1.0.49",
+    "commit": "1016f7d761fc42f2697c00019d6474fa05142409",
+    "digest": "15c6f1977d7feb6ca8dbaae35da862b4b5d1fb70f596c06dfc3c6d8d7025b664",
     "digest_scope": "plugin-build-v1"
   },
-  "adapter_revision": "1.0.15",
-  "profile_digest": "7844bf9598891465f6866461a4c0c6a1f65d6ed09071960069d4ad3c5df21b00",
+  "adapter_revision": "1.0.16",
+  "profile_digest": "6c0d3c89bbf67baa53753d0c95d7b2fa39b6a089d61ca954be536cb77e5cc614",
   "content_files": {
     ".codex-plugin/plugin.json": {
-      "sha256": "c03824092b60e8e353090a265c5bcc4c5e976d85c3b0bd26ac0affc629b268d1",
+      "sha256": "25eff76620fc95b8d16c516b458b92c037c8f4775b114b4032faf1c4e4a7d1e5",
       "mode": "0644"
     },
     "scripts/verify_merge_candidate.py": {
@@ -175,7 +175,7 @@
       "mode": "0644"
     },
     "skills/pre-push-review/SKILL.md": {
-      "sha256": "9dd7a4d4368bb5e6a14d0cddc5f20d31ec40dbccd127b1739c5e195f7f3c1388",
+      "sha256": "751e32ee180efdfaecb9faa0af5a955638f2c398a1adb773f1509a21a5b14452",
       "mode": "0644"
     },
     "skills/pre-push-review/agents/openai.yaml": {
@@ -187,7 +187,7 @@
       "mode": "0644"
     },
     "skills/pre-push-review/references/high-risk-audit.md": {
-      "sha256": "64d634436d473225bfba39cbd155478e6d1c03ef0c2de793769387356352370c",
+      "sha256": "14af246bc468dd8e4b8e46d968beb3834bc22be3d681465290c74de2506347e4",
       "mode": "0644"
     },
     "skills/pre-push-review/references/review-protocol.md": {
@@ -239,5 +239,5 @@
       "mode": "0644"
     }
   },
-  "content_digest": "134318cbe5eb3824a1c29e236c2b174c1d45fd8f19c32a258cf053f01af34ac6"
+  "content_digest": "a6f90541d3775198d9e03e181d52f9c1d498f292016ca020b91158e783e92c59"
 }
