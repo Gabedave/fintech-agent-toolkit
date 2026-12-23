@@ -5,7 +5,7 @@ description: Review, repair, and verify {{AUDIENCE}} changes before push. Automa
 
 # Pre Push Review
 
-Read required files together from `references/` beside this file. Reserve commands for direct checks. Never claim defect-free software.
+Under a command cap, read required `references/` and small permitted source files together in one numbered read. Reserve the ID check, baseline and distinct probes. Never claim defect-free software.
 
 ## Scope and snapshot
 
